@@ -1,1 +1,114 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JomTicket | Discover Malaysia</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">🎟️ JomTicket</a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#attractions">Attractions</a>
+    <a href="#mybookings">My Bookings</a>
+  </nav>
+  <div id="accountArea">
+    <button onclick="showAuth()">Login / Register</button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="tag">DISCOVER MALAYSIA 🇲🇾</span>
+    <h1>Your Next Adventure<br>Starts Here!</h1>
+    <p>Discover exciting attractions and book your tickets easily with JomTicket.</p>
+    <a href="#attractions" class="main-btn">Explore Attractions</a>
+  </div>
+</section>
+
+<section class="section" id="attractions">
+  <h2>Explore Attractions</h2>
+  <p class="subtitle">Find your favourite destinations in Malaysia.</p>
+
+  <div class="filters">
+    <input id="search" placeholder="Search attractions..." oninput="renderAttractions()">
+    <select id="stateFilter" onchange="renderAttractions()">
+      <option value="">All States</option>
+      <option>Selangor</option>
+      <option>Pahang</option>
+      <option>Perak</option>
+      <option>Johor</option>
+      <option>Kuala Lumpur</option>
+      <option>Melaka</option>
+      <option>Penang</option>
+      <option>Kedah</option>
+      <option>Terengganu</option>
+      <option>Sabah</option>
+      <option>Sarawak</option>
+    </select>
+    <select id="categoryFilter" onchange="renderAttractions()">
+      <option value="">All Categories</option>
+      <option>Theme Park</option>
+      <option>Zoo</option>
+      <option>Aquarium</option>
+      <option>Nature</option>
+      <option>Adventure</option>
+    </select>
+  </div>
+
+  <div id="attractionList" class="cards">
+    <p>Loading attractions...</p>
+  </div>
+</section>
+
+<section class="section bookings" id="mybookings">
+  <h2>My Bookings 📋</h2>
+  <p class="subtitle">View your ticket reservation history.</p>
+  <div id="bookingList">
+    <p>Please login to view your bookings.</p>
+  </div>
+</section>
+
+<footer>
+  <h2>🎟️ JomTicket</h2>
+  <p>Discover. Book. Explore Malaysia.</p>
+  <p>© 2026 JomTicket. All rights reserved.</p>
+</footer>
+
+<!-- LOGIN / REGISTER -->
+<div id="authModal" class="modal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('authModal')">×</button>
+    <h2 id="authTitle">Login</h2>
+    <input id="email" type="email" placeholder="Email address">
+    <input id="password" type="password" placeholder="Password">
+    <button class="main-btn full" onclick="authenticate()">Login</button>
+    <p id="authMessage"></p>
+    <p class="switch" onclick="toggleAuth()">Don't have an account? Register</p>
+  </div>
+</div>
+
+<!-- BOOKING -->
+<div id="bookingModal" class="modal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('bookingModal')">×</button>
+    <h2>Book Your Ticket 🎟️</h2>
+    <h3 id="selectedName"></h3>
+    <p id="selectedPrice"></p>
+    <label>Visit Date</label>
+    <input id="visitDate" type="date">
+    <label>Number of Tickets</label>
+    <input id="quantity" type="number" min="1" max="20" value="1">
+    <button class="main-btn full" onclick="confirmBooking()">Confirm Booking</button>
+    <p id="bookingMessage"></p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
