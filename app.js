@@ -100,7 +100,6 @@ function updatePayTotal(){
   document.getElementById("payTotal").textContent=`Total to Pay (${method}) : RM ${total.toFixed(2)}`;
   return total;
 }
-// AUTO SEND EMAIL JE - WHATSAPP DAH DELETE
 async function sendNotif(bookingId){
   try{ await db.functions.invoke('send-booking', { body: { booking_id: bookingId } }); return true; }
   catch(e){ console.log("Email gagal, booking tetap Successful:", e); return false; }
@@ -116,7 +115,7 @@ async function confirmBooking(){
   if(!Number.isInteger(quantity)||quantity<1||quantity>20){msg.textContent="Quantity 1-20.";return;}
   msg.textContent="Processing payment (simulasi)...";
   const total=updatePayTotal(); const voucherCode=appliedVoucher?appliedVoucher.code:null;
-  const {data:booking,[STRIPPED] db.from("bookings").insert({user_id:currentUser.id,attraction_id:selectedAttraction.id,quantity,visit_date:visitDate,payment_method:payMethod,payment_status:'Paid',status:'Successful',voucher_code:voucherCode}).select().single();
+  const {data:booking, error} = await db.from("bookings").insert({user_id:currentUser.id,attraction_id:selectedAttraction.id,quantity,visit_date:visitDate,payment_method:payMethod,payment_status:'Paid',status:'Successful',voucher_code:voucherCode}).select().single();
   if(error){msg.textContent=error.message;return;}
   await db.from("bookings").update({total_price:total,status:'Successful',payment_status:'Paid'}).eq("id",booking.id);
   await db.from("payments").insert({booking_id:booking.id,user_id:currentUser.id,amount:total,method:payMethod,status:'Paid'});
