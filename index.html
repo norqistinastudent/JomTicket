@@ -1,15 +1,76 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JomTicket</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f6f7fb;color:#222}header{background:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.06);flex-wrap:wrap;gap:10px}.logo{font-size:22px;font-weight:900;color:#0d7a5f;white-space:nowrap}nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav a{cursor:pointer;font-weight:700;color:#333;text-decoration:none;white-space:nowrap}nav button{background:#0d7a5f;color:#fff;border:0;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:700;white-space:nowrap}#accountArea{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#accountArea span{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.hero{background:linear-gradient(135deg,#0d7a5f,#0bb5a0);color:#fff;padding:42px 20px;text-align:center}.hero h1{font-size:36px;margin:0 0 8px}.wrap{max-width:1100px;margin:0 auto;padding:20px}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.07)}.card img{width:100%;height:160px;object-fit:cover}.card-body{padding:14px}.card-body h3{margin:0 0 6px}.card-body button{background:#0d7a5f;color:#fff;border:0;padding:8px 12px;border-radius:20px;cursor:pointer;margin:4px 4px 0 0}.card-body button:nth-child(2){background:#ffcc00;color:#111}.profile-card{background:#fff;padding:20px;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.07);margin-bottom:14px}input,select{width:100%;padding:10px;margin:6px 0 10px;border:1px solid #ddd;border-radius:10px}label{font-weight:700;font-size:13px}.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:99}.modal-box{background:#fff;width:min(420px,92%);padding:22px;border-radius:16px;position:relative}.close{position:absolute;right:14px;top:8px;cursor:pointer;font-size:22px}.btn{padding:10px 14px;border:0;border-radius:20px;background:#0d7a5f;color:#fff;font-weight:700;cursor:pointer}.btn-yellow{background:#ffcc00;color:#111}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs button{padding:8px 14px;border:1px solid #ddd;background:#fff;border-radius:20px;cursor:pointer}.tabs button.active{background:#0d7a5f;color:#fff}.state-btn{padding:8px 12px;border:1px solid #ddd;background:#fff;border-radius:20px;cursor:pointer;margin:4px}footer{background:#111;color:#fff;text-align:center;padding:20px;margin-top:30px}@media(max-width:800px){header{flex-direction:column;align-items:flex-start}nav{width:100%}.hero h1{font-size:26px}}</style></head><body>
-<header><div class="logo">🎟️ JomTicket</div><nav id="mainNav"><a onclick="showPage('home')">Home</a><a onclick="showPage('attractions')">Attractions</a><a onclick="showPage('bookings')">My Bookings</a><a onclick="showPage('wishlist')">Wishlist</a><a onclick="showPage('profile')">Profile</a><span id="accountArea"><button onclick="showAuth()">Login / Register</button></span></nav></header>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JomTicket - Jom Jalan, JomTicket!</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+:root{--purple:#7C3AED;--purple2:#A855F7;--purpleLight:#F3E8FF;--red:#FF2E63;--redLight:#FFF1F2;--yellow:#FFC107;--dark:#1E1B2E;--grey:#6B7280;--border:#EDE9FE}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Segoe UI',system-ui,Arial,sans-serif;background:#FBF9FF;color:var(--dark);line-height:1.5}
+a{color:var(--purple);text-decoration:none}
+header{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 4px 24px rgba(124,58,237,.12)}
+.topbar{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;gap:12px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:900;letter-spacing:-.5px;background:linear-gradient(90deg,var(--purple),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo small{display:block;font-size:11px;letter-spacing:2px;color:var(--grey);-webkit-text-fill-color:var(--grey)}
+#accountArea{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#accountArea .hi{font-weight:800;white-space:nowrap;background:var(--purpleLight);color:var(--purple);padding:7px 12px;border-radius:20px;font-size:13px}
+.pill{border:0;padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:800;font-size:13px;white-space:nowrap}
+.pill-purple{background:var(--purple);color:#fff}.pill-red{background:var(--red);color:#fff}.pill-white{background:#fff;color:var(--purple);border:1.5px solid var(--purple)}.pill-yellow{background:var(--yellow);color:#111}
+nav{max-width:1200px;margin:0 auto;display:flex;gap:6px;padding:0 22px 12px;flex-wrap:wrap}
+nav a{padding:8px 14px;border-radius:999px;font-weight:700;color:#444;cursor:pointer;font-size:14px}
+nav a:hover,nav a.on{background:var(--purple);color:#fff}
+.hero{background:linear-gradient(135deg,#5B21B6,#7C3AED 35%,#EC4899 75%,#FF2E63);color:#fff;padding:52px 20px 44px;text-align:center;border-radius:0 0 32px 32px}
+.hero h1{font-size:42px;margin:0;line-height:1.1}.hero p{font-size:17px;opacity:.95;max-width:640px;margin:12px auto 0}
+.hero-stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.hero-stats div{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);padding:10px 18px;border-radius:16px;backdrop-filter:blur(6px)}
+.hero-stats b{font-size:20px;display:block}.hero-stats span{font-size:12px;opacity:.9}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 20px}
+.section-title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.section-title h2{margin:0;font-size:24px}
+.page{display:none}.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px;margin-top:16px}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(124,58,237,.08);border:1px solid var(--border);transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(124,58,237,.16)}
+.card img{width:100%;height:175px;object-fit:cover;display:block}
+.card-body{padding:16px}
+.badge{display:inline-block;background:var(--purpleLight);color:var(--purple);padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800}
+.badge-red{background:var(--redLight);color:var(--red)}
+.card-body h3{margin:10px 0 4px;font-size:18px;line-height:1.25}
+.muted{color:var(--grey);font-size:13px;margin:2px 0}
+.price{font-size:20px;font-weight:900;color:var(--red);margin:8px 0}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.card-actions button{flex:1;min-width:78px}
+.btn{border:0;padding:11px 16px;border-radius:999px;font-weight:800;cursor:pointer;font-size:14px}
+.btn-purple{background:var(--purple);color:#fff}.btn-red{background:var(--red);color:#fff}.btn-yellow{background:var(--yellow);color:#111}.btn-ghost{background:#fff;color:var(--purple);border:1.5px solid var(--purple)}.btn-light{background:var(--purpleLight);color:var(--purple)}
+.profile-card{background:#fff;padding:22px;border-radius:20px;box-shadow:0 8px 24px rgba(124,58,237,.08);border:1px solid var(--border);margin-bottom:16px}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:14px}
+.stat-box{background:var(--purpleLight);border-radius:16px;padding:16px;text-align:center}
+.stat-box.red{background:var(--redLight)}.stat-box b{font-size:26px;display:block}.stat-box span{font-size:12px;color:var(--grey);font-weight:700}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border:1.5px solid #E9D5FF;border-radius:12px;font-size:14px;font-family:inherit;background:#fff}
+input:focus,select:focus{outline:2px solid var(--purple);border-color:var(--purple)}
+label{font-weight:700;font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(20,15,35,.6);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}
+.modal-box{background:#fff;width:min(480px,100%);max-height:92vh;overflow:auto;padding:24px;border-radius:22px;position:relative}
+.modal-box img{border-radius:14px}
+.close{position:absolute;right:14px;top:8px;cursor:pointer;font-size:26px;line-height:1}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{padding:9px 16px;border:1.5px solid var(--border);background:#fff;border-radius:999px;cursor:pointer;font-weight:700}
+.tabs button.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{padding:8px 14px;border:1.5px solid var(--border);background:#fff;border-radius:999px;cursor:pointer;font-weight:600;font-size:13px}
+.chip.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}th{background:var(--purpleLight)}
+.empty{background:#fff;border:1.5px dashed #D8B4FE;border-radius:16px;padding:28px;text-align:center;color:var(--grey)}
+footer{background:var(--dark);color:#fff;text-align:center;padding:28px 20px;margin-top:30px}
+footer b{background:linear-gradient(90deg,#C4B5FD,#FB7185);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:12px 20px;border-radius:999px;z-index:200;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none}
+@media(max-width:700px){.hero h1{font-size:30px}.topbar{padding:12px 16px}nav{padding:0 16px 12px}}
+</style></head><body>
+<header><div class="topbar"><div class="logo">🎟️ JomTicket<small>BOOK • PLAY • REPEAT</small></div><span id="accountArea"><button class="pill pill-purple" onclick="showAuth()">Login / Register</button></span></div><nav id="mainNavLinks"><a data-nav="home" onclick="showPage('home')">🏠 Home</a><a data-nav="attractions" onclick="showPage('attractions')">🎢 Attractions</a><a data-nav="bookings" onclick="showPage('bookings')">🧾 My Bookings</a><a data-nav="wishlist" onclick="showPage('wishlist')">❤️ Wishlist <span id="wishCount"></span></a><a data-nav="profile" onclick="showPage('profile')">👤 Profile</a><a data-nav="settings" onclick="showPage('settings')">⚙️ Settings</a></nav></header>
 
-<div id="page-home" class="page active"><div class="hero"><h1>Jom Jalan, JomTicket!</h1><p>Book tiket attraction seluruh Malaysia - mudah, cepat, murah.</p><div style="margin-top:14px"><button class="btn-yellow btn" onclick="showPage('attractions')">Browse Attractions</button></div></div><div class="wrap"><h2>🔥 Popular Attractions</h2><div id="popularList" class="grid"><p>Loading...</p></div><h2 style="margin-top:26px">🗺️ Explore by State</h2><div id="stateMap"></div><h2 style="margin-top:26px">🎁 Promos</h2><div id="promoList" class="grid"></div><h2 style="margin-top:26px">⭐ Featured</h2><div id="featuredList" class="grid"></div></div></div>
+<div id="page-home" class="page active"><div class="hero"><h1>Jom Jalan,<br>JomTicket!</h1><p>Discover & book tiket attraction terbaik seluruh Malaysia. Mudah, cepat, murah - dengan voucher & QR ticket terus dalam phone kau.</p><div style="margin-top:20px"><button class="btn btn-yellow" onclick="showPage('attractions')">Browse Attractions →</button> <button class="btn btn-ghost" style="background:#fff" onclick="showPage('wishlist')">❤️ My Wishlist</button></div><div class="hero-stats"><div><b id="statTotal">-</b><span>Total Attractions</span></div><div><b>16</b><span>States Covered</span></div><div><b>3</b><span>Active Vouchers</span></div><div><b>4.8 ⭐</b><span>Average Rating</span></div></div></div><div class="wrap"><div class="section-title"><h2>🔥 Popular Attractions</h2><button class="btn btn-light" onclick="showPage('attractions')">View All →</button></div><div id="popularList" class="grid"><div class="empty">Loading attractions dari Supabase...</div></div><h2 style="margin-top:30px">🗺️ Explore by State</h2><p class="muted">Tekan state untuk tengok attraction kat state tu.</p><div id="stateMap" class="chips"></div><h2 style="margin-top:30px">🎁 Promos - Jimat Lagi!</h2><div id="promoList" class="grid"></div><h2 style="margin-top:30px">⭐ Featured This Week</h2><div id="featuredList" class="grid"></div></div></div>
 
-<div id="page-attractions" class="page"><div class="wrap"><h2>All Attractions</h2><p>Pilih attraction kat bawah, tekan View / Book.</p><div id="attractionList" class="grid" style="margin-top:14px"></div></div></div>
+<div id="page-attractions" class="page"><div class="wrap"><div class="section-title"><h2>🎢 All Attractions</h2><span class="muted" id="attractionCount"></span></div><p class="muted">Tekan chip state kat bawah untuk filter, atau tekan Wishlist untuk save tempat kau suka.</p><div id="attractionFilterChips" class="chips"></div><div id="attractionList" class="grid" style="margin-top:16px"></div></div></div>
 
-<div id="page-bookings" class="page"><div class="wrap"><h2>🧾 My Bookings</h2><div class="tabs"><button onclick="loadBookings('all')">All</button><button onclick="loadBookings('Confirmed')">Confirmed</button><button onclick="loadBookings('Cancelled')">Cancelled</button></div><div id="bookingList" class="grid"></div></div></div>
+<div id="page-bookings" class="page"><div class="wrap"><h2>🧾 My Bookings</h2><div class="tabs"><button onclick="loadBookings('all',this)" class="active">All</button><button onclick="loadBookings('Confirmed',this)">Confirmed</button><button onclick="loadBookings('Cancelled',this)">Cancelled</button></div><div id="bookingList" class="grid"></div></div></div>
 
-<div id="page-wishlist" class="page"><div class="wrap"><h2>❤️ My Wishlist</h2><div id="wishlistList" class="grid"></div></div></div>
+<div id="page-wishlist" class="page"><div class="wrap"><h2>❤️ My Wishlist</h2><p id="wishlistInfo" class="muted"></p><div id="wishlistList" class="grid"></div><div style="margin-top:16px"><button class="btn btn-red" onclick="clearWishlist()">Clear All Wishlist</button> <button class="btn btn-purple" onclick="showPage('attractions')">+ Add More</button></div></div></div>
 
-<div id="page-profile" class="page"><div class="wrap"><h2>👤 Profile</h2><div id="profilePage"></div></div></div>
+<div id="page-profile" class="page"><div class="wrap"><h2>👤 My Profile</h2><div id="profilePage"></div></div></div>
 
 <div id="page-settings" class="page"><div class="wrap"><h2>⚙️ Settings</h2><div id="settingsPage"></div></div></div>
 
@@ -19,70 +80,238 @@
 
 <div id="page-payments" class="page"><div class="wrap"><h2>💳 Payments</h2><div id="paymentsPage"></div></div></div>
 
-<footer>JomTicket © 2026 - Book • Play • Repeat</footer>
+<footer><b>JomTicket</b> © 2026 - Book • Play • Repeat<br><span style="font-size:13px;opacity:.7">Built with HTML • CSS • JS • Supabase • GitHub Pages</span></footer>
+<div id="toast" class="toast"></div>
 
-<div id="authModal" class="modal"><div class="modal-box"><span class="close" onclick="closeModal('authModal')">&times;</span><h2 id="authTitle">Login</h2><input id="email" type="email" placeholder="Email" autocomplete="off"><input id="password" type="password" placeholder="Password min 6" autocomplete="new-password"><div id="registerFields" style="display:none"><label>Daftar sebagai:</label><select id="registerRole" onchange="toggleAdminCode()"><option value="user">Customer - Nak booking tiket</option><option value="company">Company - Nak jual tiket</option><option value="admin">Admin - Manage website</option></select><input id="adminCodeInput" placeholder="Admin Code - untuk Admin sahaja" style="display:none"><p style="font-size:12px;color:#666">Admin Code: JOMADMIN2026</p><input id="registerName" placeholder="Full Name"></div><p id="authMessage" style="color:red;font-size:13px"></p><button class="btn" style="width:100%" onclick="authenticate()" id="authBtn">Login</button><p style="text-align:center;font-size:13px">No account? <a href="#" onclick="toggleAuth();return false;">Register</a> | <a href="#" onclick="forgotPassword();return false;">Forgot Password</a></p></div></div>
-
+<div id="authModal" class="modal"><div class="modal-box"><span class="close" onclick="closeModal('authModal')">&times;</span><h2 id="authTitle" style="margin-top:0">Login</h2><p class="muted" id="authSub">Welcome back! Login untuk booking & wishlist.</p><label>Email</label><input id="email" type="email" placeholder="you@email.com" autocomplete="off"><label>Password</label><input id="password" type="password" placeholder="Min 6 aksara" autocomplete="new-password"><div id="registerFields" style="display:none"><label>Daftar sebagai</label><select id="registerRole" onchange="toggleAdminCode()"><option value="user">👤 Customer - Nak booking tiket</option><option value="company">🏢 Company - Nak jual tiket</option><option value="admin">🛡️ Admin - Manage website</option></select><input id="adminCodeInput" placeholder="Admin Code - untuk Admin sahaja" style="display:none"><p style="font-size:12px;color:#666;margin:0 0 10px">Admin Code demo: <b>JOMADMIN2026</b></p><label>Full Name</label><input id="registerName" placeholder="Contoh: Nor Qistina"></div><p id="authMessage" style="color:#FF2E63;font-size:13px;font-weight:700"></p><button class="btn btn-red" style="width:100%" onclick="authenticate()" id="authBtn">Login</button><p style="text-align:center;font-size:13px">No account? <a href="#" onclick="toggleAuth();return false;"><b>Register sini</b></a> • <a href="#" onclick="forgotPassword();return false;">Forgot Password</a></p></div></div>
 <div id="detailModal" class="modal"><div class="modal-box"><span class="close" onclick="closeModal('detailModal')">&times;</span><div id="detailContent"></div></div></div>
-
 <div id="bookingModal" class="modal"><div class="modal-box"><span class="close" onclick="closeModal('bookingModal')">&times;</span><div id="bookingContent"></div></div></div>
+<div id="ticketModal" class="modal"><div class="modal-box"><span class="close" onclick="closeModal('ticketModal')">&times;</span><div id="ticketContent"></div></div></div>
 
 <script>
 const db = window.supabase.createClient("https://ygblahikithxkcdodipl.supabase.co","sb_publishable_QQoaDCbcAmQGAUAZPa-U1g_mU2ltyR5");
-let currentUser=null, myProfile=null, attractions=[], wishlistIds=[], myBookings=[], currentDetailId=null, currentBookingId=null, bookingQty=1, activeVoucher=null, settingsTabName="account";
-function esc(v){return String(v||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
-function money(n){return "RM "+Number(n||0).toFixed(2);}
-function el(id){return document.getElementById(id);}
-function showPage(name){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active");});var t=el("page-"+name);if(t)t.classList.add("active");if(name==="profile")renderProfilePage();if(name==="settings")renderSettingsPage();if(name==="attractions")renderAttractions();if(name==="bookings")loadBookings();if(name==="wishlist")renderWishlist();if(name==="admin")renderAdminPage();if(name==="company")renderCompanyPage();if(name==="payments")renderPaymentsPage();window.scrollTo(0,0);}
-function closeModal(id){var m=el(id);if(m)m.style.display="none";}
-function showAuth(){var m=el("authModal");if(m)m.style.display="flex";}
-function toggleAuth(){var t=el("authTitle"),r=el("registerFields"),b=el("authBtn");if(t.textContent==="Login"){t.textContent="Create Account";if(r)r.style.display="block";if(b)b.textContent="Register";}else{t.textContent="Login";if(r)r.style.display="none";if(b)b.textContent="Login";}}
-function toggleAdminCode(){var r=el("registerRole")?el("registerRole").value:"user";var c=el("adminCodeInput");if(c)c.style.display=(r==="admin")?"block":"none";}
-function forgotPassword(){alert("Masukkan email, kami akan hantar link reset ke email.");}
+let currentUser=null, myProfile=null, attractions=[], myBookings=[], currentDetailId=null, currentBookingId=null, bookingQty=1, activeVoucher=null, settingsTabName="account", activeStateFilter="All";
+let wishlistIds=[];
+try{ wishlistIds = JSON.parse(localStorage.getItem("jomticket_wishlist_v2") || "[]").map(function(x){ return String(x); }); }catch(e){ wishlistIds=[]; }
+function toast(msg){ var t=document.getElementById("toast"); if(!t) return; t.textContent=msg; t.style.display="block"; setTimeout(function(){ t.style.display="none"; },2600); }
+function saveWishlist(){ try{ localStorage.setItem("jomticket_wishlist_v2", JSON.stringify(wishlistIds)); }catch(e){} var c=document.getElementById("wishCount"); if(c) c.textContent = wishlistIds.length ? "("+wishlistIds.length+")" : ""; }
+function esc(v){ return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function money(n){ return "RM " + Number(n||0).toFixed(2); }
+function el(id){ return document.getElementById(id); }
+function showPage(name){
+  document.querySelectorAll(".page").forEach(function(p){ p.classList.remove("active"); });
+  var t=el("page-"+name); if(t) t.classList.add("active");
+  document.querySelectorAll("[data-nav]").forEach(function(a){ a.classList.toggle("on", a.getAttribute("data-nav")===name); });
+  if(name==="profile") renderProfilePage();
+  if(name==="settings") renderSettingsPage();
+  if(name==="attractions") renderAttractions();
+  if(name==="bookings") loadBookings();
+  if(name==="wishlist") renderWishlist();
+  if(name==="admin") renderAdminPage();
+  if(name==="company") renderCompanyPage();
+  if(name==="payments") renderPaymentsPage();
+  window.scrollTo(0,0);
+}
+function closeModal(id){ var m=el(id); if(m) m.style.display="none"; }
+function showAuth(){ var m=el("authModal"); if(m) m.style.display="flex"; }
+function toggleAuth(){ var t=el("authTitle"), r=el("registerFields"), b=el("authBtn"), s=el("authSub"); if(t.textContent==="Login"){ t.textContent="Create Account"; if(s) s.textContent="Daftar dalam 30 saat. Pilih role kau dulu."; if(r) r.style.display="block"; if(b) b.textContent="Register"; } else { t.textContent="Login"; if(s) s.textContent="Welcome back! Login untuk booking & wishlist."; if(r) r.style.display="none"; if(b) b.textContent="Login"; } }
+function toggleAdminCode(){ var r=el("registerRole")?el("registerRole").value:"user"; var c=el("adminCodeInput"); if(c) c.style.display=(r==="admin")?"block":"none"; }
+function forgotPassword(){ var em=el("email").value.trim(); if(!em){ alert("Masukkan email dulu kat kotak Email."); return; } db.auth.resetPasswordForEmail(em).then(function(res){ if(res.error) alert(res.error.message); else alert("Link reset dah dihantar ke "+em); }); }
 async function authenticate(){
-var email=el("email").value.trim(),pass=el("password").value,msg=el("authMessage");
-if(!email||pass.length<6){msg.textContent="Email + password min 6";return;}
-msg.textContent="Please wait...";
-var title=el("authTitle").textContent;
-if(title==="Create Account"){
-var role=el("registerRole").value,name=el("registerName").value.trim();
-if(role==="admin"&&el("adminCodeInput").value.trim()!=="JOMADMIN2026"){msg.textContent="Admin Code salah!";return;}
-var res=await db.auth.signUp({email:email,password:pass});
-if(res.error){msg.textContent=res.error.message;return;}
-if(res.data&&res.data.user){await db.from("profiles").insert([{id:res.data.user.id,email:email,full_name:name||email.split("@")[0],role:role,points:0,tier:"Bronze"}]);}
-msg.textContent="Akaun "+role+" berjaya! Sila Login.";el("authTitle").textContent="Login";el("registerFields").style.display="none";el("authBtn").textContent="Login";return;
+  var email=el("email").value.trim(), pass=el("password").value, msg=el("authMessage");
+  if(!email || pass.length<6){ msg.textContent="Email betul + password min 6 aksara."; return; }
+  msg.textContent="Please wait...";
+  var title=el("authTitle").textContent;
+  if(title==="Create Account"){
+    var role=el("registerRole").value, name=el("registerName").value.trim();
+    if(!name){ msg.textContent="Isi Full Name dulu."; return; }
+    if(role==="admin" && el("adminCodeInput").value.trim()!=="JOMADMIN2026"){ msg.textContent="Admin Code salah! Code demo: JOMADMIN2026"; return; }
+    var res=await db.auth.signUp({ email:email, password:pass });
+    if(res.error){ msg.textContent=res.error.message; return; }
+    if(res.data && res.data.user){ await db.from("profiles").insert([{ id:res.data.user.id, email:email, full_name:name, role:role, points:0, tier:"Bronze" }]); }
+    msg.textContent="Akaun "+role+" berjaya! Sila Login sekarang."; el("authTitle").textContent="Login"; el("registerFields").style.display="none"; el("authBtn").textContent="Login"; return;
+  }
+  var r2=await db.auth.signInWithPassword({ email:email, password:pass });
+  if(r2.error){ msg.textContent=r2.error.message; return; }
+  currentUser=r2.data.user; closeModal("authModal"); await afterLogin(); toast("Selamat datang, "+(myProfile&&myProfile.full_name?myProfile.full_name.split(" ")[0]:"kawan")+"! Role: "+(myProfile?myProfile.role:"user"));
 }
-var r2=await db.auth.signInWithPassword({email:email,password:pass});
-if(r2.error){msg.textContent=r2.error.message;return;}
-currentUser=r2.data.user;closeModal("authModal");await afterLogin();alert("Login berjaya sebagai "+(myProfile?myProfile.role:"user"));
+async function afterLogin(){
+  updateAccountArea();
+  if(currentUser){
+    var pr=await db.from("profiles").select("*").eq("id", currentUser.id).single();
+    if(pr.data) myProfile=pr.data;
+    else { var ins=await db.from("profiles").insert([{ id:currentUser.id, email:currentUser.email, full_name:currentUser.email.split("@")[0], role:"user", points:0, tier:"Bronze" }]).select().single(); if(ins.data) myProfile=ins.data; }
+  }
+  updateAccountArea(); await loadAttractions(); showPage("home");
 }
-async function afterLogin(){updateAccountArea();if(currentUser){var pr=await db.from("profiles").select("*").eq("id",currentUser.id).single();if(pr.data)myProfile=pr.data;else{var ins=await db.from("profiles").insert([{id:currentUser.id,email:currentUser.email,full_name:currentUser.email.split("@")[0],role:"user",points:0,tier:"Bronze"}]).select().single();if(ins.data)myProfile=ins.data;}}await loadAttractions();showPage("home");}
-async function logout(){await db.auth.signOut();currentUser=null;myProfile=null;updateAccountArea();showPage("home");}
-function updateAccountArea(){var a=el("accountArea");if(!a)return;if(currentUser){var full=myProfile&&myProfile.full_name?myProfile.full_name:currentUser.email;var first=full.split(" ")[0];var role=myProfile&&myProfile.role?myProfile.role:"user";var extra="";if(role==="admin")extra='<button onclick="showPage(\'admin\')">Admin</button>';if(role==="company")extra='<button onclick="showPage(\'company\')">Company</button>';a.innerHTML='<span>Hi, '+esc(first)+' ('+esc(role)+')</span> '+extra+' <button onclick="logout()">Sign Out</button>';}else{a.innerHTML='<button onclick="showAuth()">Login / Register</button>';}}
-function goState(s){showPage("attractions");renderAttractions();}
-function renderStateMap(){var w=el("stateMap");if(!w)return;var states=["Selangor","Kuala Lumpur","Penang","Johor","Perak","Pahang","Sabah","Sarawak","Melaka","Kedah","Kelantan","Terengganu","Perlis","Negeri Sembilan","Putrajaya","Labuan"];w.innerHTML=states.map(function(s){return '<button class="state-btn" onclick="goState(\''+s+'\')">'+s+'</button>';}).join("");}
-function cardHTML(p){var wished=wishlistIds.indexOf(p.id)!==-1?"❤️":"🤍";return '<div class="card"><img src="'+esc(p.image_url||"https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=800")+'"><div class="card-body"><h3>'+esc(p.name)+'</h3><p>'+esc(p.state||"")+' • '+esc(p.category||"Attraction")+'</p><p>⭐ '+(p.rating||4.5)+' • '+money(p.price)+'</p><button onclick="openDetail(\''+p.id+'\')">View</button><button onclick="openBooking(\''+p.id+'\')">Book</button><button onclick="toggleWishlist(\''+p.id+'\')">'+wished+'</button></div></div>';}
-async function loadAttractions(){var pop=el("popularList");if(pop)pop.innerHTML="<p>Loading...</p>";var res=await db.from("attractions").select("*").eq("status","Approved").order("name");if(res.error){if(pop)pop.innerHTML="<p style='color:red'>Error: "+esc(res.error.message)+"</p>";return;}attractions=res.data||[];if(pop)pop.innerHTML=attractions.slice(0,6).map(cardHTML).join("")||"<p>No attractions yet</p>";var feat=el("featuredList");if(feat)feat.innerHTML=attractions.slice(0,3).map(cardHTML).join("");renderAttractions();}
-function renderAttractions(){var w=el("attractionList");if(!w)return;w.innerHTML=attractions.length?attractions.map(cardHTML).join(""):"<p>No attractions found.</p>";}
-function openDetail(id){var p=attractions.find(function(x){return String(x.id)===String(id);});if(!p)return;currentDetailId=id;el("detailContent").innerHTML='<h2>'+esc(p.name)+'</h2><img src="'+esc(p.image_url||"https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=800")+'" style="width:100%;border-radius:12px"><p>'+esc(p.description||"No description yet.")+'</p><p><b>State:</b> '+esc(p.state||"-")+' | <b>Price:</b> '+money(p.price)+'</p><button class="btn" onclick="openBooking(\''+p.id+'\')">Book Now</button> <button class="btn" onclick="toggleWishlist(\''+p.id+'\')">Wishlist</button>';el("detailModal").style.display="flex";}
-function toggleWishlist(id){var i=wishlistIds.indexOf(id);if(i===-1)wishlistIds.push(id);else wishlistIds.splice(i,1);loadAttractions();renderWishlist();alert(i===-1?"Added to wishlist":"Removed from wishlist");}
-function renderWishlist(){var w=el("wishlistList");if(!w)return;var list=attractions.filter(function(p){return wishlistIds.indexOf(p.id)!==-1;});w.innerHTML=list.length?list.map(cardHTML).join(""):"<p>Wishlist kosong lagi.</p>";}
-function openBooking(id){if(!currentUser){showAuth();return;}var p=attractions.find(function(x){return String(x.id)===String(id);});if(!p)return;currentBookingId=id;bookingQty=1;activeVoucher=null;el("bookingContent").innerHTML='<h3>Book: '+esc(p.name)+'</h3><p>Price: '+money(p.price)+'</p><label>Date <input type="date" id="bookingDate"></label><label>Qty <input type="number" id="bookingQty" value="1" min="1" onchange="updateBookingTotal()"></label><div id="bookingTotal">Total: '+money(p.price)+'</div><label>Voucher <input id="voucherInput" placeholder="JOM10"></label><button class="btn" onclick="applyVoucher()">Apply Voucher</button><div id="voucherMsg"></div><button class="btn btn-yellow" style="margin-top:10px;width:100%" onclick="confirmBooking()">Confirm Booking</button>';el("bookingModal").style.display="flex";}
-function updateBookingTotal(){var q=el("bookingQty")?Number(el("bookingQty").value||1):1;bookingQty=q;var p=attractions.find(function(x){return String(x.id)===String(currentBookingId);});if(!p)return;var total=Number(p.price||0)*q;if(activeVoucher==="JOM10")total*=0.9;if(activeVoucher==="JOM20")total*=0.8;if(activeVoucher==="STUDENT15")total*=0.85;var t=el("bookingTotal");if(t)t.textContent="Total: "+money(total)+(activeVoucher?" (Voucher "+activeVoucher+")":"");}
-function applyVoucher(){var v=el("voucherInput").value.trim().toUpperCase();var msg=el("voucherMsg");if(v==="JOM10"||v==="JOM20"||v==="STUDENT15"){activeVoucher=v;msg.textContent="Voucher "+v+" applied!";}else{activeVoucher=null;msg.textContent="Voucher tidak sah. Cuba JOM10 / JOM20 / STUDENT15";}updateBookingTotal();}
-async function confirmBooking(){if(!currentUser)return;var p=attractions.find(function(x){return String(x.id)===String(currentBookingId);});if(!p)return;var date=el("bookingDate").value;if(!date){alert("Pilih tarikh dulu");return;}var total=Number(p.price||0)*bookingQty;if(activeVoucher==="JOM10")total*=0.9;if(activeVoucher==="JOM20")total*=0.8;if(activeVoucher==="STUDENT15")total*=0.85;var res=await db.from("bookings").insert([{user_id:currentUser.id,attraction_id:p.id,attraction_name:p.name,visit_date:date,qty:bookingQty,total_price:total,status:"Confirmed",voucher:activeVoucher}]).select().single();if(res.error){alert("Booking gagal: "+res.error.message);return;}closeModal("bookingModal");alert("Booking berjaya! Total "+money(total));loadBookings();showPage("bookings");}
-async function loadBookings(filter){var w=el("bookingList");if(!w)return;if(!currentUser){w.innerHTML="<p>Sila login untuk tengok booking.</p>";return;}var res=await db.from("bookings").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});if(res.error){w.innerHTML="<p>Error: "+esc(res.error.message)+"</p>";return;}myBookings=res.data||[];var list=myBookings;if(filter&&filter!=="all")list=list.filter(function(b){return b.status===filter;});w.innerHTML=list.length?list.map(function(b){return '<div class="card"><div class="card-body"><h3>'+esc(b.attraction_name)+'</h3><p>Date: '+esc(b.visit_date)+' • Qty: '+b.qty+' • '+money(b.total_price)+'</p><p>Status: '+esc(b.status)+'</p><button onclick="viewTicket(\''+b.id+'\')">View Ticket</button> <button onclick="cancelBooking(\''+b.id+'\')">Cancel</button></div></div>';}).join(""):"<p>Tiada booking lagi.</p>";}
-function viewTicket(id){var b=myBookings.find(function(x){return String(x.id)===String(id);});if(!b)return;alert("TICKET\n"+b.attraction_name+"\nDate: "+b.visit_date+"\nQty: "+b.qty+"\nTotal: "+money(b.total_price));}
-async function cancelBooking(id){if(!confirm("Cancel booking ni?"))return;var res=await db.from("bookings").update({status:"Cancelled"}).eq("id",id);if(res.error){alert(res.error.message);return;}alert("Booking cancelled");loadBookings();}
-function renderProfilePage(){var w=el("profilePage");if(!w)return;if(!currentUser){w.innerHTML="<p>Sila login dulu.</p><button class='btn' onclick='showAuth()'>Login</button>";return;}var name=myProfile&&myProfile.full_name?myProfile.full_name:currentUser.email;w.innerHTML='<div class="profile-card"><h3>My Profile</h3><p><b>Name:</b> '+esc(name)+'</p><p><b>Email:</b> '+esc(currentUser.email)+'</p><p><b>Role:</b> '+esc(myProfile?myProfile.role:"user")+'</p><p><b>Points:</b> '+(myProfile?myProfile.points||0:0)+' • <b>Tier:</b> '+esc(myProfile?myProfile.tier||"Bronze":"Bronze")+'</p><button class="btn" onclick="showPage(\'settings\')">Open Settings</button> <button class="btn" onclick="showPage(\'bookings\')">My Bookings</button></div>';}
-function settingsTab(tab,btn){settingsTabName=tab;document.querySelectorAll(".settings-tab-btn").forEach(function(b){b.classList.remove("active");});if(btn)btn.classList.add("active");renderSettingsPage();}
-function renderSettingsPage(){var w=el("settingsPage");if(!w)return;if(!currentUser){w.innerHTML="<p>Sila login dulu.</p>";return;}var tabs='<div class="tabs"><button class="settings-tab-btn '+(settingsTabName==="account"?"active":"")+'" onclick="settingsTab(\'account\',this)">Account</button><button class="settings-tab-btn '+(settingsTabName==="security"?"active":"")+'" onclick="settingsTab(\'security\',this)">Security</button><button class="settings-tab-btn '+(settingsTabName==="notifications"?"active":"")+'" onclick="settingsTab(\'notifications\',this)">Notifications</button><button class="settings-tab-btn '+(settingsTabName==="preferences"?"active":"")+'" onclick="settingsTab(\'preferences\',this)">Preferences</button></div>';var body="";if(settingsTabName==="account"){body='<div class="profile-card"><h3>Account Settings</h3><label>Full Name <input id="settingsName" value="'+esc(myProfile?myProfile.full_name:"")+'"></label><label>Phone <input id="settingsPhone" value="'+esc(myProfile?myProfile.phone:"")+'"></label><button class="btn" onclick="saveSettingsAccount()">Save Account</button><hr><label>New Email <input id="newEmailInput" placeholder="new email"></label><button class="btn" onclick="changeEmail()">Change Email</button></div>';}else if(settingsTabName==="security"){body='<div class="profile-card"><h3>Security</h3><p>Email: '+esc(currentUser.email)+'</p><label>New Password <input type="password" id="newPasswordInput" placeholder="Min 6"></label><button class="btn" onclick="changePassword()">Change Password</button><hr><button class="btn" onclick="logout()">Sign Out</button></div>';}else if(settingsTabName==="notifications"){body='<div class="profile-card"><h3>Notifications</h3><label><input type="checkbox" checked> Email promo</label><br><label><input type="checkbox" checked> Booking reminder</label><br><label><input type="checkbox"> WhatsApp update</label><br><button class="btn" onclick="alert(\'Notification settings saved\')">Save</button></div>';}else{body='<div class="profile-card"><h3>Preferences</h3><label>Language <select><option>English</option><option>Bahasa Melayu</option></select></label><label>Currency <select><option>MYR</option><option>USD</option></select></label><button class="btn" onclick="alert(\'Preferences saved\')">Save</button></div>';}w.innerHTML=tabs+body+'<p><button class="btn" onclick="showPage(\'profile\')">Back to Profile</button></p>';}
-async function saveSettingsAccount(){var name=el("settingsName").value.trim(),phone=el("settingsPhone").value.trim();if(!name){alert("Nama tak boleh kosong");return;}var res=await db.from("profiles").update({full_name:name,phone:phone}).eq("id",currentUser.id);if(res.error){alert(res.error.message);return;}if(myProfile){myProfile.full_name=name;myProfile.phone=phone;}updateAccountArea();alert("Account saved!");}
-async function changeEmail(){var v=el("newEmailInput").value.trim();if(!v){alert("Masukkan email baru");return;}var res=await db.auth.updateUser({email:v});if(res.error)alert(res.error.message);else alert("Check email baru untuk confirm.");}
-async function changePassword(){var v=el("newPasswordInput").value;if(v.length<6){alert("Password min 6");return;}var res=await db.auth.updateUser({password:v});if(res.error)alert(res.error.message);else alert("Password changed!");}
-function renderPaymentsPage(){var w=el("paymentsPage");if(w)w.innerHTML='<div class="profile-card"><h3>Payments</h3><p>Total bookings: '+myBookings.length+'</p><p>Saved cards: Tiada lagi (demo)</p></div>';}
-function renderAdminPage(){var w=el("adminPage");if(!w)return;if(!myProfile||myProfile.role!=="admin"){w.innerHTML="<p>Admin sahaja boleh masuk sini. Login sebagai Admin dulu. Admin Code: JOMADMIN2026</p><button class='btn' onclick='showAuth()'>Login as Admin</button>";return;}w.innerHTML='<div class="profile-card"><h3>Admin Dashboard - Welcome '+esc(myProfile.full_name||"Admin")+'</h3><p>Total Attractions: '+attractions.length+'</p><p>Total Bookings (you): '+myBookings.length+'</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="alert(\'Tambah attraction kat Supabase > attractions > Insert row\')">Add Attraction</button><button class="btn" onclick="alert(\'Export - data ada kat Supabase\')">Export CSV</button><button class="btn" onclick="alert(\'Masukkan Ticket ID untuk verify\')">Verify QR</button></div><div style="margin-top:14px"><b>Bookings by Day:</b><div style="display:flex;gap:8px;align-items:flex-end;height:100px;margin-top:10px"><div style="width:40px;height:40px;background:#0d7a5f"></div><div style="width:40px;height:65px;background:#0d7a5f"></div><div style="width:40px;height:30px;background:#0d7a5f"></div><div style="width:40px;height:80px;background:#0d7a5f"></div><div style="width:40px;height:55px;background:#0d7a5f"></div></div><p style="font-size:12px">Mon Tue Wed Thu Fri</p></div></div>';}
-function renderCompanyPage(){var w=el("companyPage");if(!w)return;if(!myProfile||myProfile.role!=="company"){w.innerHTML="<p>Company sahaja boleh masuk sini. Register sebagai Company dulu.</p><button class='btn' onclick='showAuth()'>Register as Company</button>";return;}w.innerHTML='<div class="profile-card"><h3>Company Dashboard - Welcome '+esc(myProfile.full_name||"Company")+'</h3><p>Attractions: '+attractions.length+'</p><p>Manage attractions kat Supabase > attractions.</p><button class="btn" onclick="alert(\'Add attraction kat Supabase > attractions > Insert row\')">Add Attraction</button> <button class="btn" onclick="alert(\'Export demo\')">Export Excel</button></div>';}
-async function init(){try{var s=await db.auth.getSession();currentUser=s&&s.data&&s.data.session?s.data.session.user:null;if(currentUser){var pr=await db.from("profiles").select("*").eq("id",currentUser.id).single();if(pr.data)myProfile=pr.data;}updateAccountArea();await loadAttractions();renderStateMap();var pl=el("promoList");if(pl)pl.innerHTML='<div class="card"><div class="card-body"><h3>JOM10 - 10% OFF</h3><p>Min RM50</p></div></div><div class="card"><div class="card-body"><h3>JOM20 - 20% OFF</h3><p>Min RM120</p></div></div><div class="card"><div class="card-body"><h3>STUDENT15 - 15% OFF</h3><p>Pelajar</p></div></div>';}catch(e){console.error(e);var pop=el("popularList");if(pop)pop.innerHTML="<p style='color:red'>Init error: "+esc(e.message)+"</p>";}}
+async function logout(){ await db.auth.signOut(); currentUser=null; myProfile=null; updateAccountArea(); toast("Dah logout. Jumpa lagi!"); showPage("home"); }
+function updateAccountArea(){
+  var a=el("accountArea"); if(!a) return;
+  if(currentUser){
+    var full=myProfile&&myProfile.full_name?myProfile.full_name:currentUser.email;
+    var first=full.split(" ")[0];
+    var role=myProfile&&myProfile.role?myProfile.role:"user";
+    var extra="";
+    if(role==="admin") extra='<button class="pill pill-purple" onclick="showPage(\'admin\')">🛡️ Admin</button>';
+    if(role==="company") extra='<button class="pill pill-purple" onclick="showPage(\'company\')">🏢 Company</button>';
+    a.innerHTML='<span class="hi">Hi, '+esc(first)+' • '+esc(role)+'</span> '+extra+' <button class="pill pill-red" onclick="logout()">Sign Out</button>';
+  } else { a.innerHTML='<button class="pill pill-purple" onclick="showAuth()">Login / Register</button>'; }
+}
+function setStateFilter(s, btn){
+  activeStateFilter=s;
+  document.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("on"); });
+  if(btn) btn.classList.add("on");
+  renderAttractions();
+}
+function goState(s){ showPage("attractions"); activeStateFilter=s; renderAttractions(); }
+function renderStateMap(){
+  var w=el("stateMap"); if(!w) return;
+  var states=["Selangor","Kuala Lumpur","Penang","Johor","Perak","Pahang","Sabah","Sarawak","Melaka","Kedah","Kelantan","Terengganu","Perlis","Negeri Sembilan","Putrajaya","Labuan"];
+  w.innerHTML=states.map(function(s){ return '<button class="chip" onclick="goState(\''+s+'\')">'+s+'</button>'; }).join("");
+}
+function renderFilterChips(){
+  var w=el("attractionFilterChips"); if(!w) return;
+  var states=["All","Selangor","Kuala Lumpur","Penang","Johor","Perak","Pahang","Sabah","Sarawak","Melaka","Kedah","Kelantan","Terengganu","Perlis","Negeri Sembilan","Putrajaya","Labuan"];
+  w.innerHTML=states.map(function(s){ return '<button class="chip '+(activeStateFilter===s?"on":"")+'" onclick="setStateFilter(\''+s+'\',this)">'+s+'</button>'; }).join("");
+}
+function isWished(id){ return wishlistIds.indexOf(String(id))!==-1; }
+function cardHTML(p){
+  var wished=isWished(p.id);
+  return '<div class="card"><img src="'+esc(p.image_url||"https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=800")+'" alt="'+esc(p.name)+'"><div class="card-body"><span class="badge">'+esc(p.category||"Attraction")+'</span> <span class="badge badge-red">'+esc(p.state||"Malaysia")+'</span><h3>'+esc(p.name)+'</h3><p class="muted">'+esc(p.description||"Attraction menarik untuk family & kawan-kawan.").slice(0,90)+'...</p><p>⭐ '+(p.rating||4.5)+' • 👥 Family Friendly</p><p class="price">'+money(p.price)+' <span style="font-size:12px;color:#6B7280;font-weight:600">/ person</span></p><div class="card-actions"><button class="btn btn-purple" onclick="openDetail(\''+p.id+'\')">View</button><button class="btn btn-red" onclick="openBooking(\''+p.id+'\')">Book</button><button class="btn '+(wished?"btn-red":"btn-light")+'" onclick="toggleWishlist(\''+p.id+'\')">'+(wished?"❤️ Saved":"🤍 Save")+'</button></div></div></div>';
+}
+async function loadAttractions(){
+  var pop=el("popularList"); if(pop) pop.innerHTML='<div class="empty">Loading...</div>';
+  var res=await db.from("attractions").select("*").eq("status","Approved").order("name");
+  if(res.error){ if(pop) pop.innerHTML='<div class="empty" style="color:#FF2E63">Error: '+esc(res.error.message)+'<br>Check Supabase > Table attractions > RLS OFF untuk test.</div>'; return; }
+  attractions=res.data||[];
+  var st=el("statTotal"); if(st) st.textContent=attractions.length;
+  var cnt=el("attractionCount"); if(cnt) cnt.textContent=attractions.length+" attractions";
+  if(pop) pop.innerHTML=attractions.slice(0,6).map(cardHTML).join("") || '<div class="empty">No attractions yet. Admin tambah kat Supabase.</div>';
+  var feat=el("featuredList"); if(feat) feat.innerHTML=attractions.slice(0,3).map(cardHTML).join("");
+  renderAttractions(); renderFilterChips(); saveWishlist();
+}
+function renderAttractions(){
+  var w=el("attractionList"); if(!w) return;
+  renderFilterChips();
+  var list=attractions.filter(function(p){ if(activeStateFilter==="All") return true; return p.state===activeStateFilter; });
+  if(!list.length){ w.innerHTML='<div class="empty">Tiada attraction untuk '+esc(activeStateFilter)+' lagi.<br><button class="btn btn-purple" style="margin-top:10px" onclick="setStateFilter(\'All\')">Show All</button></div>'; return; }
+  w.innerHTML=list.map(cardHTML).join("");
+}
+function openDetail(id){
+  var p=attractions.find(function(x){ return String(x.id)===String(id); }); if(!p) return;
+  currentDetailId=id; var wished=isWished(p.id);
+  el("detailContent").innerHTML='<img src="'+esc(p.image_url||"https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=800")+'" style="width:100%;height:220px;object-fit:cover"><span class="badge">'+esc(p.category||"Attraction")+'</span> <span class="badge badge-red">'+esc(p.state||"")+'</span><h2 style="margin:10px 0 6px">'+esc(p.name)+'</h2><p>⭐ '+(p.rating||4.5)+' • 📍 '+esc(p.state||"Malaysia")+' • 👥 Family Friendly</p><p>'+esc(p.description||"Attraction menarik, sesuai untuk family day, trip kawan-kawan & pelancong.")+'</p><p class="price">'+money(p.price)+' / person</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-red" onclick="closeModal(\'detailModal\');openBooking(\''+p.id+'\')">Book Now →</button><button class="btn '+(wished?"btn-red":"btn-light")+'" onclick="toggleWishlist(\''+p.id+'\')">'+(wished?"❤️ Remove Wishlist":"🤍 Add Wishlist")+'</button></div>';
+  el("detailModal").style.display="flex";
+}
+function toggleWishlist(id){
+  var sid=String(id); var i=wishlistIds.indexOf(sid); var p=attractions.find(function(x){ return String(x.id)===sid; }); var nm=p?p.name:"Attraction";
+  if(i===-1){ wishlistIds.push(sid); toast("❤️ Saved: "+nm); } else { wishlistIds.splice(i,1); toast("Removed: "+nm); }
+  saveWishlist(); loadAttractions(); renderWishlist();
+}
+function clearWishlist(){ if(!confirm("Clear semua wishlist?")) return; wishlistIds=[]; saveWishlist(); loadAttractions(); renderWishlist(); toast("Wishlist cleared"); }
+function renderWishlist(){
+  var w=el("wishlistList"); if(!w) return;
+  var info=el("wishlistInfo"); if(info) info.textContent="Kau ada "+wishlistIds.length+" tempat dalam wishlist. Refresh pun tak hilang.";
+  var list=attractions.filter(function(p){ return wishlistIds.indexOf(String(p.id))!==-1; });
+  if(!list.length){ w.innerHTML='<div class="empty">Wishlist kosong lagi.<br>Tekan 🤍 Save kat mana-mana attraction untuk tambah sini.<br><button class="btn btn-purple" style="margin-top:12px" onclick="showPage(\'attractions\')">Browse Attractions →</button></div>'; return; }
+  w.innerHTML=list.map(cardHTML).join("");
+}
+function openBooking(id){
+  if(!currentUser){ toast("Login dulu untuk booking."); showAuth(); return; }
+  var p=attractions.find(function(x){ return String(x.id)===String(id); }); if(!p) return;
+  currentBookingId=id; bookingQty=1; activeVoucher=null;
+  var today=new Date().toISOString().slice(0,10);
+  el("bookingContent").innerHTML='<h2 style="margin-top:0">Book: '+esc(p.name)+'</h2><p class="muted">'+esc(p.state||"")+' • '+money(p.price)+' / person</p><label>Visit Date</label><input type="date" id="bookingDate" min="'+today+'"><label>Quantity (pax)</label><input type="number" id="bookingQty" value="1" min="1" max="20" onchange="updateBookingTotal()"><div class="profile-card" style="background:#F8F6FF"><b id="bookingTotal">Total: '+money(p.price)+'</b><p class="muted" style="margin:4px 0 0">Termasuk SST. Voucher akan tolak dari total.</p></div><label>Voucher Code</label><input id="voucherInput" placeholder="Cuba: JOM10 / JOM20 / STUDENT15" autocomplete="off"><button class="btn btn-light" onclick="applyVoucher()">Apply Voucher</button><div id="voucherMsg" style="font-size:13px;font-weight:700;color:#7C3AED;margin-top:6px"></div><button class="btn btn-red" style="width:100%;margin-top:12px" onclick="confirmBooking()">Confirm Booking →</button>';
+  el("bookingModal").style.display="flex"; updateBookingTotal();
+}
+function updateBookingTotal(){
+  var q=el("bookingQty")?Number(el("bookingQty").value||1):1; if(q<1) q=1; bookingQty=q;
+  var p=attractions.find(function(x){ return String(x.id)===String(currentBookingId); }); if(!p) return;
+  var total=Number(p.price||0)*q; var disc=0;
+  if(activeVoucher==="JOM10") disc=0.10; if(activeVoucher==="JOM20") disc=0.20; if(activeVoucher==="STUDENT15") disc=0.15;
+  var finalTotal=total*(1-disc);
+  var t=el("bookingTotal"); if(t) t.textContent="Total: "+money(finalTotal)+(disc?"  (Jimat "+money(total-finalTotal)+" dengan "+activeVoucher+")":"");
+}
+function applyVoucher(){ var v=el("voucherInput").value.trim().toUpperCase(); var msg=el("voucherMsg"); if(v==="JOM10"||v==="JOM20"||v==="STUDENT15"){ activeVoucher=v; msg.textContent="✅ Voucher "+v+" applied!"; msg.style.color="#16A34A"; } else { activeVoucher=null; msg.textContent="❌ Voucher tidak sah. Cuba JOM10 / JOM20 / STUDENT15"; msg.style.color="#FF2E63"; } updateBookingTotal(); }
+async function confirmBooking(){
+  if(!currentUser) return;
+  var p=attractions.find(function(x){ return String(x.id)===String(currentBookingId); }); if(!p) return;
+  var date=el("bookingDate").value; if(!date){ alert("Pilih tarikh dulu."); return; }
+  var total=Number(p.price||0)*bookingQty; if(activeVoucher==="JOM10") total*=0.9; if(activeVoucher==="JOM20") total*=0.8; if(activeVoucher==="STUDENT15") total*=0.85;
+  var btnMsg="Booking...";
+  var res=await db.from("bookings").insert([{ user_id:currentUser.id, attraction_id:p.id, attraction_name:p.name, visit_date:date, qty:bookingQty, total_price:Math.round(total*100)/100, status:"Confirmed", voucher:activeVoucher }]).select().single();
+  if(res.error){ alert("Booking gagal: "+res.error.message+"\n\nCheck Supabase: Table bookings mesti ada column user_id, attraction_id, attraction_name, visit_date, qty, total_price, status, voucher."); return; }
+  closeModal("bookingModal"); toast("✅ Booking berjaya! Total "+money(total)); loadBookings(); showPage("bookings");
+}
+async function loadBookings(filter, btn){
+  if(btn){ document.querySelectorAll("#page-bookings .tabs button").forEach(function(b){ b.classList.remove("active"); }); btn.classList.add("active"); }
+  var w=el("bookingList"); if(!w) return;
+  if(!currentUser){ w.innerHTML='<div class="empty">Sila login untuk tengok booking.<br><button class="btn btn-purple" style="margin-top:12px" onclick="showAuth()">Login</button></div>'; return; }
+  var res=await db.from("bookings").select("*").eq("user_id", currentUser.id).order("created_at", { ascending:false });
+  if(res.error){ w.innerHTML='<div class="empty" style="color:#FF2E63">Error: '+esc(res.error.message)+'</div>'; return; }
+  myBookings=res.data||[];
+  var list=myBookings; if(filter && filter!=="all") list=list.filter(function(b){ return b.status===filter; });
+  if(!list.length){ w.innerHTML='<div class="empty">Tiada booking lagi.<br><button class="btn btn-purple" style="margin-top:12px" onclick="showPage(\'attractions\')">Book Sekarang →</button></div>'; return; }
+  w.innerHTML=list.map(function(b){
+    var q=b.qty||b.quantity||b.pax||b.tickets||1; var nm=b.attraction_name||b.name||b.attraction||"Attraction"; var st=b.status||"Confirmed"; var badgeColor=st==="Cancelled"?"background:#FEE2E2;color:#DC2626":"background:#DCFCE7;color:#166534";
+    return '<div class="card"><div class="card-body"><span class="badge" style="'+badgeColor+'">'+esc(st)+'</span><h3 style="margin-top:10px">'+esc(nm)+'</h3><p class="muted">📅 '+esc(b.visit_date||b.date||"-")+' • 👥 Qty: '+q+' • 🎁 '+(b.voucher||"No voucher")+'</p><p class="price">'+money(b.total_price||b.total||0)+'</p><div class="card-actions"><button class="btn btn-purple" onclick="viewTicket(\''+b.id+'\')">🎫 View Ticket</button><button class="btn btn-light" onclick="cancelBooking(\''+b.id+'\')">Cancel</button></div></div></div>';
+  }).join("");
+}
+function viewTicket(id){
+  var b=myBookings.find(function(x){ return String(x.id)===String(id); }); if(!b) return;
+  var q=b.qty||b.quantity||1; var nm=b.attraction_name||b.name||"Attraction";
+  el("ticketContent").innerHTML='<div style="text-align:center"><div style="font-size:42px">🎟️</div><h2 style="margin:6px 0">JomTicket</h2><p class="muted">Show this ticket at the counter</p></div><div class="profile-card" style="background:#F8F6FF"><h3 style="margin-top:0">'+esc(nm)+'</h3><p><b>Date:</b> '+esc(b.visit_date||"-")+'</p><p><b>Qty:</b> '+q+'</p><p><b>Total:</b> '+money(b.total_price||0)+'</p><p><b>Status:</b> '+esc(b.status||"Confirmed")+'</p><p><b>Ticket ID:</b> JT-'+String(b.id).slice(0,8).toUpperCase()+'</p><p><b>Voucher:</b> '+(b.voucher||"-")+'</p></div><div style="background:#111;color:#fff;padding:16px;border-radius:12px;text-align:center;font-family:monospace;letter-spacing:4px;font-size:18px">|||| |||| |||| '+String(b.id).slice(0,6).toUpperCase()+' |||| |||| ||||</div><p class="muted" style="text-align:center;margin-top:10px">Screenshot ticket ni untuk tunjuk kat kaunter.</p><button class="btn btn-purple" style="width:100%" onclick="closeModal(\'ticketModal\')">Done</button>';
+  el("ticketModal").style.display="flex";
+}
+async function cancelBooking(id){
+  if(!confirm("Cancel booking ni?")) return;
+  var res=await db.from("bookings").update({ status:"Cancelled" }).eq("id", id);
+  if(res.error){ alert(res.error.message); return; }
+  toast("Booking cancelled"); loadBookings();
+}
+function renderProfilePage(){
+  var w=el("profilePage"); if(!w) return;
+  if(!currentUser){ w.innerHTML='<div class="empty">Sila login dulu untuk tengok profile.<br><button class="btn btn-purple" style="margin-top:12px" onclick="showAuth()">Login</button></div>'; return; }
+  var name=myProfile&&myProfile.full_name?myProfile.full_name:currentUser.email;
+  var role=myProfile?myProfile.role:"user";
+  w.innerHTML='<div class="profile-card"><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#7C3AED,#FF2E63);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900">'+esc(name.charAt(0).toUpperCase())+'</div><div><h2 style="margin:0">'+esc(name)+'</h2><p class="muted" style="margin:2px 0">'+esc(currentUser.email)+'</p><span class="badge">'+esc(role).toUpperCase()+'</span> <span class="badge badge-red">'+esc(myProfile?myProfile.tier||"Bronze":"Bronze")+' Tier</span></div></div><div class="stat-row"><div class="stat-box"><b>'+(myProfile?myProfile.points||0:0)+'</b><span>Points</span></div><div class="stat-box red"><b>'+myBookings.length+'</b><span>Total Bookings</span></div><div class="stat-box"><b>'+wishlistIds.length+'</b><span>Wishlist</span></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn btn-purple" onclick="showPage(\'settings\')">⚙️ Open Settings</button><button class="btn btn-red" onclick="showPage(\'bookings\')">🧾 My Bookings</button><button class="btn btn-light" onclick="showPage(\'wishlist\')">❤️ My Wishlist</button></div></div>';
+}
+function settingsTab(tab, btn){
+  settingsTabName=tab; document.querySelectorAll(".settings-tab-btn").forEach(function(b){ b.classList.remove("active"); }); if(btn) btn.classList.add("active"); renderSettingsPage();
+}
+function renderSettingsPage(){
+  var w=el("settingsPage"); if(!w) return;
+  if(!currentUser){ w.innerHTML='<div class="empty">Sila login dulu.</div>'; return; }
+  var tabs='<div class="tabs"><button class="settings-tab-btn '+(settingsTabName==="account"?"active":"")+'" onclick="settingsTab(\'account\',this)">👤 Account</button><button class="settings-tab-btn '+(settingsTabName==="security"?"active":"")+'" onclick="settingsTab(\'security\',this)">🔒 Security</button><button class="settings-tab-btn '+(settingsTabName==="notifications"?"active":"")+'" onclick="settingsTab(\'notifications\',this)">🔔 Notifications</button><button class="settings-tab-btn '+(settingsTabName==="preferences"?"active":"")+'" onclick="settingsTab(\'preferences\',this)">🎨 Preferences</button></div>';
+  var body="";
+  if(settingsTabName==="account"){ body='<div class="profile-card"><h3 style="margin-top:0">Account Settings</h3><label>Full Name</label><input id="settingsName" value="'+esc(myProfile?myProfile.full_name:"")+'"><label>Phone</label><input id="settingsPhone" value="'+esc(myProfile?myProfile.phone:"")+'" placeholder="012-3456789"><button class="btn btn-purple" onclick="saveSettingsAccount()">Save Account</button><hr><label>New Email</label><input id="newEmailInput" placeholder="new@email.com"><button class="btn btn-red" onclick="changeEmail()">Change Email</button></div>'; }
+  else if(settingsTabName==="security"){ body='<div class="profile-card"><h3 style="margin-top:0">Security</h3><p class="muted">Email sekarang: '+esc(currentUser.email)+'</p><label>New Password</label><input type="password" id="newPasswordInput" placeholder="Min 6 aksara"><button class="btn btn-purple" onclick="changePassword()">Change Password</button><hr><p><b>Danger Zone</b></p><button class="btn btn-red" onclick="logout()">Sign Out</button></div>'; }
+  else if(settingsTabName==="notifications"){ body='<div class="profile-card"><h3 style="margin-top:0">Notifications</h3><label><input type="checkbox" checked style="width:auto"> Email promo & voucher baru</label><br><label><input type="checkbox" checked style="width:auto"> Booking reminder</label><br><label><input type="checkbox" style="width:auto"> WhatsApp update</label><br><button class="btn btn-purple" style="margin-top:12px" onclick="toast(\'Notification settings saved\')">Save Notifications</button></div>'; }
+  else { body='<div class="profile-card"><h3 style="margin-top:0">Preferences</h3><label>Language</label><select><option>Bahasa Melayu</option><option>English</option></select><label>Currency</label><select><option>MYR - Ringgit Malaysia</option><option>USD - US Dollar</option></select><button class="btn btn-purple" onclick="toast(\'Preferences saved\')">Save Preferences</button></div>'; }
+  w.innerHTML=tabs+body+'<p><button class="btn btn-light" onclick="showPage(\'profile\')">← Back to Profile</button></p>';
+}
+async function saveSettingsAccount(){ var name=el("settingsName").value.trim(), phone=el("settingsPhone").value.trim(); if(!name){ alert("Nama tak boleh kosong"); return; } var res=await db.from("profiles").update({ full_name:name, phone:phone }).eq("id", currentUser.id); if(res.error){ alert(res.error.message); return; } if(myProfile){ myProfile.full_name=name; myProfile.phone=phone; } updateAccountArea(); toast("✅ Account saved!"); }
+async function changeEmail(){ var v=el("newEmailInput").value.trim(); if(!v){ alert("Masukkan email baru"); return; } var res=await db.auth.updateUser({ email:v }); if(res.error) alert(res.error.message); else alert("Check email baru untuk confirm."); }
+async function changePassword(){ var v=el("newPasswordInput").value; if(v.length<6){ alert("Password min 6"); return; } var res=await db.auth.updateUser({ password:v }); if(res.error) alert(res.error.message); else { alert("Password changed!"); el("newPasswordInput").value=""; } }
+function renderPaymentsPage(){ var w=el("paymentsPage"); if(w) w.innerHTML='<div class="profile-card"><h3>Payments</h3><p>Total bookings: '+myBookings.length+'</p><p class="muted">Saved cards: Tiada lagi (demo). Payment sebenar akan sambung ke FPX / Stripe lepas ni.</p></div>'; }
+function renderAdminPage(){
+  var w=el("adminPage"); if(!w) return;
+  if(!myProfile || myProfile.role!=="admin"){ w.innerHTML='<div class="empty">🛡️ Admin sahaja boleh masuk sini.<br>Login sebagai Admin dulu. Admin Code demo: <b>JOMADMIN2026</b><br><button class="btn btn-purple" style="margin-top:12px" onclick="showAuth()">Login as Admin</button></div>'; return; }
+  var totalRevenue=myBookings.reduce(function(s,b){ return s+Number(b.total_price||0); },0);
+  w.innerHTML='<div class="profile-card"><h3 style="margin-top:0">Welcome back, '+esc(myProfile.full_name||"Admin")+' 👋</h3><p class="muted">Kau login sebagai <b>ADMIN</b>. Kau boleh manage semua attraction & booking.</p><div class="stat-row"><div class="stat-box"><b>'+attractions.length+'</b><span>Total Attractions</span></div><div class="stat-box red"><b>'+myBookings.length+'</b><span>Total Bookings (you)</span></div><div class="stat-box"><b>'+money(totalRevenue)+'</b><span>Revenue (you)</span></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn btn-purple" onclick="alert(\'Untuk tambah attraction: Supabase > Table Editor > attractions > Insert Row.\\nIsi name, state, price, status=Approved\')">+ Add Attraction</button><button class="btn btn-red" onclick="alert(\'Export: Pergi Supabase > attractions > Export CSV\')">Export CSV</button><button class="btn btn-light" onclick="alert(\'Untuk verify ticket: Minta customer tunjuk Ticket ID JT-XXXX, check kat Supabase > bookings\')">Verify QR / Ticket</button></div></div><div class="profile-card"><h3>All Attractions (Admin View)</h3><table><tr><th>Name</th><th>State</th><th>Price</th><th>Status</th></tr>'+attractions.map(function(p){ return '<tr><td>'+esc(p.name)+'</td><td>'+esc(p.state||"-")+'</td><td>'+money(p.price)+'</td><td>'+esc(p.status||"Approved")+'</td></tr>'; }).join("")+'</table></div><div class="profile-card"><h3>Bookings by Day</h3><div style="display:flex;gap:10px;align-items:flex-end;height:110px;margin-top:10px"><div style="width:44px;height:40px;background:#7C3AED;border-radius:8px 8px 0 0"></div><div style="width:44px;height:68px;background:#A855F7;border-radius:8px 8px 0 0"></div><div style="width:44px;height:32px;background:#FF2E63;border-radius:8px 8px 0 0"></div><div style="width:44px;height:88px;background:#7C3AED;border-radius:8px 8px 0 0"></div><div style="width:44px;height:56px;background:#FF2E63;border-radius:8px 8px 0 0"></div></div><p class="muted">Mon &nbsp; Tue &nbsp; Wed &nbsp; Thu &nbsp; Fri</p></div>';
+}
+function renderCompanyPage(){
+  var w=el("companyPage"); if(!w) return;
+  if(!myProfile || myProfile.role!=="company"){ w.innerHTML='<div class="empty">🏢 Company sahaja boleh masuk sini.<br>Register sebagai Company dulu kat Login > Register > Company.<br><button class="btn btn-purple" style="margin-top:12px" onclick="showAuth()">Register as Company</button></div>'; return; }
+  w.innerHTML='<div class="profile-card"><h3 style="margin-top:0">Welcome, '+esc(myProfile.full_name||"Company")+' 👋</h3><p class="muted">Kau login sebagai <b>COMPANY</b>. Kau boleh jual tiket & manage attraction kau.</p><div class="stat-row"><div class="stat-box"><b>'+attractions.length+'</b><span>Attractions in System</span></div><div class="stat-box red"><b>'+myBookings.length+'</b><span>Your Bookings</span></div><div class="stat-box"><b>JOM10</b><span>Active Promo</span></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn btn-purple" onclick="alert(\'Untuk tambah attraction: Supabase > attractions > Insert Row\')">+ Add Attraction</button><button class="btn btn-red" onclick="alert(\'Export demo - data ada kat Supabase\')">Export Excel</button></div></div><div class="profile-card"><h3>Your Attractions</h3><p class="muted">Semua attraction yang Approved akan keluar kat Home & Attractions page untuk customer booking.</p><table><tr><th>Name</th><th>State</th><th>Price</th></tr>'+attractions.map(function(p){ return '<tr><td>'+esc(p.name)+'</td><td>'+esc(p.state||"-")+'</td><td>'+money(p.price)+'</td></tr>'; }).join("")+'</table></div>';
+}
+async function init(){
+  try{
+    var s=await db.auth.getSession(); currentUser=s&&s.data&&s.data.session?s.data.session.user:null;
+    if(currentUser){ var pr=await db.from("profiles").select("*").eq("id", currentUser.id).single(); if(pr.data) myProfile=pr.data; }
+    updateAccountArea(); saveWishlist(); await loadAttractions(); renderStateMap();
+    var pl=el("promoList"); if(pl) pl.innerHTML='<div class="card"><div class="card-body"><span class="badge">PROMO</span><h3 style="margin-top:8px">JOM10 - 10% OFF</h3><p class="muted">Min RM50 • Semua attraction</p><p class="price">Code: JOM10</p></div></div><div class="card"><div class="card-body"><span class="badge badge-red">HOT</span><h3 style="margin-top:8px">JOM20 - 20% OFF</h3><p class="muted">Min RM120 • Weekend sahaja</p><p class="price">Code: JOM20</p></div></div><div class="card"><div class="card-body"><span class="badge">STUDENT</span><h3 style="margin-top:8px">STUDENT15 - 15% OFF</h3><p class="muted">Untuk pelajar • Tunjuk student ID</p><p class="price">Code: STUDENT15</p></div></div>';
+  }catch(e){ console.error(e); var pop=el("popularList"); if(pop) pop.innerHTML='<div class="empty" style="color:#FF2E63">Init error: '+esc(e.message)+'</div>'; }
+}
 init();
 </script></body></html>
