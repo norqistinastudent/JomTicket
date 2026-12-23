@@ -100,14 +100,14 @@ function updatePayTotal(){
   document.getElementById("payTotal").textContent=`Total to Pay (${method}) : RM ${total.toFixed(2)}`;
   return total;
 }
-// AUTO SEND WHATSAPP + EMAIL
+// AUTO SEND EMAIL JE - WHATSAPP DAH DELETE
 async function sendNotif(bookingId){
   try{ await db.functions.invoke('send-booking', { body: { booking_id: bookingId } }); return true; }
-  catch(e){ console.log("Notif gagal, booking tetap Successful:", e); return false; }
+  catch(e){ console.log("Email gagal, booking tetap Successful:", e); return false; }
 }
 async function resendNotif(bookingId){
   const ok = await sendNotif(bookingId);
-  alert(ok ? "✅ Dah hantar semula ke Email & WhatsApp!" : "Gagal hantar - check Edge Function Secrets.");
+  alert(ok ? "✅ Dah hantar semula ke Email!" : "Gagal hantar - check RESEND_API_KEY kat Secrets.");
 }
 async function confirmBooking(){
   if(!currentUser||!selectedAttraction) return alert("Please login first.");
@@ -120,18 +120,17 @@ async function confirmBooking(){
   if(error){msg.textContent=error.message;return;}
   await db.from("bookings").update({total_price:total,status:'Successful',payment_status:'Paid'}).eq("id",booking.id);
   await db.from("payments").insert({booking_id:booking.id,user_id:currentUser.id,amount:total,method:payMethod,status:'Paid'});
-  // AUTO SEND
   const notifOk = await sendNotif(booking.id);
-  alert("Payment Successful! 🎉\nStatus: Successful\nVoucher: "+(voucherCode||"None")+"\nTotal Paid: RM "+total.toFixed(2)+(notifOk ? "\n\n✅ Resit dah dihantar ke Email & WhatsApp anda!" : "\n\n⚠️ Resit Email/WhatsApp belum set - booking tetap Successful."));
+  alert("Payment Successful! 🎉\nStatus: Successful\nVoucher: "+(voucherCode||"None")+"\nTotal Paid: RM "+total.toFixed(2)+(notifOk ? "\n\n✅ Resit dah dihantar ke Email anda!" : "\n\n⚠️ Resit Email belum set - booking tetap Successful."));
   appliedVoucher=null; closeModal("bookingModal"); await loadBookings(); showPage('bookings');
 }
 async function loadBookings(){
   const c=document.getElementById("bookingList"); if(!currentUser){c.innerHTML="<p>Please login.</p>";return;}
   c.innerHTML="<p>Loading...</p>";
-  const {data,error}=await db.from("bookings").select(`id,quantity,visit_date,total_price,status,payment_method,payment_status,refund_status,refund_amount,voucher_code,notif_email_sent,notif_whatsapp_sent,attractions(name,state,location,address)`).order("created_at",{ascending:false});
+  const {data,error}=await db.from("bookings").select(`id,quantity,visit_date,total_price,status,payment_method,payment_status,refund_status,refund_amount,voucher_code,notif_email_sent,attractions(name,state,location,address)`).order("created_at",{ascending:false});
   if(error){c.innerHTML="<p>Unable to load.</p>";return;}
   if(!data?.length){c.innerHTML="<p>No bookings yet.</p>";return;}
-  c.innerHTML=data.map(b=>`<div class="booking-item"><h3>${escapeHTML(b.attractions?.name||"")}</h3><p><b>State:</b> ${escapeHTML(b.attractions?.state||"")} | <b>Location:</b> ${escapeHTML(b.attractions?.location||"")}</p><p>📅 ${b.visit_date} | 🎟️ ${b.quantity} | Voucher: ${escapeHTML(b.voucher_code||"None")}</p><p>💰 RM ${Number(b.total_price).toFixed(2)} via ${escapeHTML(b.payment_method||"Card")} - ${escapeHTML(b.payment_status||"Paid")}</p><p>Status: ${statusBadge(b.status)}</p><p style="font-size:13px">📧 Email: ${b.notif_email_sent ? "✅ Sent" : "⏳ Belum"} | 💬 WhatsApp: ${b.notif_whatsapp_sent ? "✅ Sent" : "⏳ Belum"}</p>${b.status==='Cancelled'?`<p style="color:green"><b>Refund: RM ${Number(b.refund_amount||0).toFixed(2)}</b></p>`:`<button onclick="cancelBooking(${b.id},'${b.visit_date}',${b.total_price})" style="background:#ef4444;margin-top:8px">Cancel Ticket & Request Refund</button>`}<p>Booking ID: JT-${b.id}</p><button onclick="resendNotif(${b.id})" style="background:#25D366;margin-top:8px">📲 Resend WhatsApp & Email</button></div>`).join("");
+  c.innerHTML=data.map(b=>`<div class="booking-item"><h3>${escapeHTML(b.attractions?.name||"")}</h3><p><b>State:</b> ${escapeHTML(b.attractions?.state||"")} | <b>Location:</b> ${escapeHTML(b.attractions?.location||"")}</p><p>📅 ${b.visit_date} | 🎟️ ${b.quantity} | Voucher: ${escapeHTML(b.voucher_code||"None")}</p><p>💰 RM ${Number(b.total_price).toFixed(2)} via ${escapeHTML(b.payment_method||"Card")} - ${escapeHTML(b.payment_status||"Paid")}</p><p>Status: ${statusBadge(b.status)}</p><p style="font-size:13px">📧 Email: ${b.notif_email_sent ? "✅ Sent" : "⏳ Belum"}</p>${b.status==='Cancelled'?`<p style="color:green"><b>Refund: RM ${Number(b.refund_amount||0).toFixed(2)}</b></p>`:`<button onclick="cancelBooking(${b.id},'${b.visit_date}',${b.total_price})" style="background:#ef4444;margin-top:8px">Cancel Ticket & Request Refund</button>`}<p>Booking ID: JT-${b.id}</p><button onclick="resendNotif(${b.id})" style="background:#0ea5e9;margin-top:8px">📧 Resend Email</button></div>`).join("");
 }
 async function cancelBooking(id,visitDate,total){
   if(!confirm("Cancel? >3 hari = 100% refund, <3 hari = 50%")) return;
@@ -151,7 +150,7 @@ async function renderProfilePage(){
   <label>Full Name</label><input id="profName" value="${escapeHTML(prof?.full_name||"")}" placeholder="Full Name">
   <label>No IC (e.g. 060101-14-1234)</label><input id="profIC" value="${escapeHTML(prof?.ic_number||"")}" placeholder="No IC">
   <label>Alamat</label><input id="profAddress" value="${escapeHTML(prof?.address||"")}" placeholder="Alamat penuh">
-  <label>No Fon - Penting untuk WhatsApp</label><input id="profPhone" value="${escapeHTML(prof?.phone||"")}" placeholder="012-3456789">
+  <label>No Fon</label><input id="profPhone" value="${escapeHTML(prof?.phone||"")}" placeholder="012-3456789">
   <label>Email - Untuk resit email</label><input value="${escapeHTML(currentUser.email)}" disabled>
   <label>Maklumat Pembayaran (Cth: Card **** 1234 / FPX Maybank)</label><input id="profPay" value="${escapeHTML(prof?.payment_info||"")}" placeholder="Card **** 1234">
   <button class="main-btn full" onclick="saveProfile()">Save Profile</button>
@@ -164,7 +163,7 @@ async function changePassword(){ const pw=document.getElementById("newPass").val
 async function renderPaymentsPage(){
   const c=document.getElementById("paymentList"); if(!currentUser){c.innerHTML="<p>Please login.</p>";return;}
   const {data}=await db.from("bookings").select("*, attractions(name)").eq("user_id",currentUser.id).order("created_at",{ascending:false});
-  c.innerHTML=(data||[]).map(b=>`<div class="booking-item"><b>${escapeHTML(b.attractions?.name||"")}</b><p>JT-${b.id} | ${b.visit_date} | Qty ${b.quantity} | Voucher: ${escapeHTML(b.voucher_code||"None")}</p><p>Paid: RM ${Number(b.total_price).toFixed(2)} via ${escapeHTML(b.payment_method||"Card")} - ${escapeHTML(b.payment_status||"Paid")}</p><p>Refund: RM ${Number(b.refund_amount||0).toFixed(2)} - ${escapeHTML(b.refund_status||"None")}</p><p>Status: ${statusBadge(b.status)}</p><p style="font-size:13px">📧 Email: ${b.notif_email_sent ? "✅ Sent" : "⏳ Belum"} | 💬 WhatsApp: ${b.notif_whatsapp_sent ? "✅ Sent" : "⏳ Belum"}</p><button onclick="resendNotif(${b.id})" style="background:#25D366;margin-top:8px">📲 Resend WhatsApp & Email</button></div>`).join("")||"<p>No payments yet.</p>";
+  c.innerHTML=(data||[]).map(b=>`<div class="booking-item"><b>${escapeHTML(b.attractions?.name||"")}</b><p>JT-${b.id} | ${b.visit_date} | Qty ${b.quantity} | Voucher: ${escapeHTML(b.voucher_code||"None")}</p><p>Paid: RM ${Number(b.total_price).toFixed(2)} via ${escapeHTML(b.payment_method||"Card")} - ${escapeHTML(b.payment_status||"Paid")}</p><p>Refund: RM ${Number(b.refund_amount||0).toFixed(2)} - ${escapeHTML(b.refund_status||"None")}</p><p>Status: ${statusBadge(b.status)}</p><p style="font-size:13px">📧 Email: ${b.notif_email_sent ? "✅ Sent" : "⏳ Belum"}</p><button onclick="resendNotif(${b.id})" style="background:#0ea5e9;margin-top:8px">📧 Resend Email</button></div>`).join("")||"<p>No payments yet.</p>";
 }
 async function renderAdminPage(){
   if(!myProfile || myProfile.role!=='admin'){ document.getElementById("adminAttractionList").innerHTML="<p>Admin only.</p>"; return; }
