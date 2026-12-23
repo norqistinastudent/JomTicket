@@ -16,7 +16,7 @@ nav a:hover,nav a.on{background:var(--purple);color:#fff}
 .hero{background:linear-gradient(135deg,#5B21B6,#7C3AED 35%,#EC4899 75%,#FF2E63);color:#fff;padding:52px 20px 44px;text-align:center;border-radius:0 0 32px 32px}
 .hero h1{font-size:42px;margin:0;line-height:1.1}.hero p{font-size:17px;opacity:.95;max-width:640px;margin:12px auto 0}
 .hero-stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.hero-stats div{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);padding:10px 18px;border-radius:16px;backdrop-filter:blur(6px)}
+.hero-stats div{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);padding:10px 18px;border-radius:16px}
 .hero-stats b{font-size:20px;display:block}.hero-stats span{font-size:12px;opacity:.9}
 .wrap{max-width:1200px;margin:0 auto;padding:24px 20px}
 .section-title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
@@ -83,7 +83,7 @@ footer b{background:linear-gradient(90deg,#C4B5FD,#FB7185);-webkit-background-cl
 <footer><b>JomTicket</b> © 2026 - Book • Play • Repeat<br><span style="font-size:13px;opacity:.7">Built with HTML • CSS • JS • Supabase • GitHub Pages</span></footer>
 <div id="toast" class="toast"></div>
 
-<div id="authModal" class="modal"><div class="modal-box"><span class="close" onclick="closeModal('authModal')">&times;</span><h2 id="authTitle" style="margin-top:0">Login</h2><p class="muted" id="authSub">Welcome back! Login untuk booking & wishlist.</p><label>Email</label><input id="email" type="email" placeholder="you@email.com" autocomplete="off"><label>Password</label><input id="password" type="password" placeholder="Min 6 aksara" autocomplete="new-password"><div id="registerFields" style="display:none"><label>Daftar sebagai</label><select id="registerRole" onchange="toggleAdminCode()"><option value="user">👤 Customer - Nak booking tiket</option><option value="company">🏢 Company - Nak jual tiket</option><option value="admin">🛡️ Admin - Manage website</option></select><input id="adminCodeInput" placeholder="Admin Code - untuk Admin sahaja" style="display:none"><p style="font-size:12px;color:#666;margin:0 0 10px">Admin Code demo: <b>JOMADMIN2026</b></p><label>Full Name</label><input id="registerName" placeholder="Contoh: Nor Qistina"></div><p id="authMessage" style="color:#FF2E63;font-size:13px;font-weight:700"></p><button class="btn btn-red" style="width:100%" onclick="authenticate()" id="authBtn">Login</button><p style="text-align:center;font-size:13px">No account? <a href="#" onclick="toggleAuth();return false;"><b>Register sini</b></a> • <a href="#" onclick="forgotPassword();return false;">Forgot Password</a></p></div></div>
+<div id="authModal" class="modal"><div class="modal-box"><span class="close" onclick="closeModal('authModal')">&times;</span><h2 id="authTitle" style="margin-top:0">Login</h2><p class="muted" id="authSub">Welcome back! Login untuk booking & wishlist.</p><label>Email</label><input id="email" type="email" placeholder="you@email.com" autocomplete="off"><label>Password</label><input id="password" type="password" placeholder="Min 6 aksara" autocomplete="new-password"><div id="registerFields" style="display:none"><label>Daftar sebagai</label><select id="registerRole" onchange="toggleAdminCode()"><option value="user">👤 Customer - Nak booking tiket</option><option value="company">🏢 Company - Nak jual tiket</option><option value="admin">🛡️ Admin - Manage website</option></select><input id="adminCodeInput" placeholder="Admin Code - untuk Admin sahaja" style="display:none"><p style="font-size:12px;color:#666;margin:0 0 10px">Admin Code demo: <b>JOMADMIN2026</b></p><label>Full Name</label><input id="registerName" placeholder="Contoh: Nor Qistina"></div><p id="authMessage" style="color:#FF2E63;font-size:13px;font-weight:700"></p><button class="btn btn-red" style="width:100%" onclick="authenticate()" id="authBtn">Login</button><p style="text-align:center;font-size:13px;margin:14px 0 6px"><a href="#" onclick="forgotPassword();return false;">Forgot Password?</a></p><div style="display:flex;gap:8px;margin-top:10px"><button id="bottomLoginBtn" class="btn btn-purple" style="flex:1" onclick="setAuthMode('login')">Login</button><button id="bottomRegisterBtn" class="btn btn-light" style="flex:1" onclick="setAuthMode('register')">Register</button></div><p style="text-align:center;font-size:12px;color:#888;margin:8px 0 0">Dua-dua button ada kat bawah ni. Tekan untuk tukar form.</p></div></div>
 <div id="detailModal" class="modal"><div class="modal-box"><span class="close" onclick="closeModal('detailModal')">&times;</span><div id="detailContent"></div></div></div>
 <div id="bookingModal" class="modal"><div class="modal-box"><span class="close" onclick="closeModal('bookingModal')">&times;</span><div id="bookingContent"></div></div></div>
 <div id="ticketModal" class="modal"><div class="modal-box"><span class="close" onclick="closeModal('ticketModal')">&times;</span><div id="ticketContent"></div></div></div>
@@ -113,8 +113,27 @@ function showPage(name){
   window.scrollTo(0,0);
 }
 function closeModal(id){ var m=el(id); if(m) m.style.display="none"; }
-function showAuth(){ var m=el("authModal"); if(m) m.style.display="flex"; }
-function toggleAuth(){ var t=el("authTitle"), r=el("registerFields"), b=el("authBtn"), s=el("authSub"); if(t.textContent==="Login"){ t.textContent="Create Account"; if(s) s.textContent="Daftar dalam 30 saat. Pilih role kau dulu."; if(r) r.style.display="block"; if(b) b.textContent="Register"; } else { t.textContent="Login"; if(s) s.textContent="Welcome back! Login untuk booking & wishlist."; if(r) r.style.display="none"; if(b) b.textContent="Login"; } }
+function showAuth(){ setAuthMode("login"); var m=el("authModal"); if(m) m.style.display="flex"; }
+function setAuthMode(mode){
+  var t=el("authTitle"), r=el("registerFields"), b=el("authBtn"), s=el("authSub");
+  var bl=el("bottomLoginBtn"), br=el("bottomRegisterBtn");
+  if(mode==="register"){
+    if(t) t.textContent="Create Account";
+    if(s) s.textContent="Daftar dalam 30 saat. Pilih role kau dulu.";
+    if(r) r.style.display="block";
+    if(b) b.textContent="Register";
+    if(bl) bl.className="btn btn-light";
+    if(br) br.className="btn btn-red";
+  } else {
+    if(t) t.textContent="Login";
+    if(s) s.textContent="Welcome back! Login untuk booking & wishlist.";
+    if(r) r.style.display="none";
+    if(b) b.textContent="Login";
+    if(bl) bl.className="btn btn-purple";
+    if(br) br.className="btn btn-light";
+  }
+}
+function toggleAuth(){ var t=el("authTitle"); if(t && t.textContent==="Login") setAuthMode("register"); else setAuthMode("login"); }
 function toggleAdminCode(){ var r=el("registerRole")?el("registerRole").value:"user"; var c=el("adminCodeInput"); if(c) c.style.display=(r==="admin")?"block":"none"; }
 function forgotPassword(){ var em=el("email").value.trim(); if(!em){ alert("Masukkan email dulu kat kotak Email."); return; } db.auth.resetPasswordForEmail(em).then(function(res){ if(res.error) alert(res.error.message); else alert("Link reset dah dihantar ke "+em); }); }
 async function authenticate(){
@@ -129,7 +148,7 @@ async function authenticate(){
     var res=await db.auth.signUp({ email:email, password:pass });
     if(res.error){ msg.textContent=res.error.message; return; }
     if(res.data && res.data.user){ await db.from("profiles").insert([{ id:res.data.user.id, email:email, full_name:name, role:role, points:0, tier:"Bronze" }]); }
-    msg.textContent="Akaun "+role+" berjaya! Sila Login sekarang."; el("authTitle").textContent="Login"; el("registerFields").style.display="none"; el("authBtn").textContent="Login"; return;
+    msg.textContent="Akaun "+role+" berjaya! Sila tekan Login kat bawah untuk Login."; setAuthMode("login"); return;
   }
   var r2=await db.auth.signInWithPassword({ email:email, password:pass });
   if(r2.error){ msg.textContent=r2.error.message; return; }
@@ -238,7 +257,6 @@ async function confirmBooking(){
   var p=attractions.find(function(x){ return String(x.id)===String(currentBookingId); }); if(!p) return;
   var date=el("bookingDate").value; if(!date){ alert("Pilih tarikh dulu."); return; }
   var total=Number(p.price||0)*bookingQty; if(activeVoucher==="JOM10") total*=0.9; if(activeVoucher==="JOM20") total*=0.8; if(activeVoucher==="STUDENT15") total*=0.85;
-  var btnMsg="Booking...";
   var res=await db.from("bookings").insert([{ user_id:currentUser.id, attraction_id:p.id, attraction_name:p.name, visit_date:date, qty:bookingQty, total_price:Math.round(total*100)/100, status:"Confirmed", voucher:activeVoucher }]).select().single();
   if(res.error){ alert("Booking gagal: "+res.error.message+"\n\nCheck Supabase: Table bookings mesti ada column user_id, attraction_id, attraction_name, visit_date, qty, total_price, status, voucher."); return; }
   closeModal("bookingModal"); toast("✅ Booking berjaya! Total "+money(total)); loadBookings(); showPage("bookings");
