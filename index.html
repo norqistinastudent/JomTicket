@@ -1,129 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JomTicket | Discover Malaysia</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-</head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>JomTicket | Discover Malaysia</title><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
 <body>
 <header>
-  <a class="logo" href="#">🎟️ JomTicket</a>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#attractions">Attractions</a>
-    <a href="#mybookings">My Bookings</a>
-  </nav>
-  <div id="accountArea">
-    <button onclick="showAuth()">Login / Register</button>
-  </div>
+<a class="logo" href="#" onclick="showPage('home')">🎟️ JomTicket</a>
+<nav>
+<a href="#" onclick="showPage('home')">Home</a>
+<a href="#" onclick="showPage('attractions')">Attractions</a>
+<a href="#" onclick="showPage('bookings')">My Bookings</a>
+<a href="#" onclick="showPage('payments')">Payments / Refunds</a>
+<a href="#" id="navAdmin" onclick="showPage('admin')" style="display:none;background:#facc15;color:#2d1b4e">Admin 👑</a>
+<a href="#" id="navCompany" onclick="showPage('company')" style="display:none;background:#0ea5e9;color:#fff">Company 🏢</a>
+</nav>
+<div id="accountArea"><button class="btn-small" onclick="showAuth()">Login / Register</button></div>
 </header>
-
-<section class="hero" id="home">
-  <div class="hero-content">
-    <span class="tag">DISCOVER MALAYSIA 🇲🇾</span>
-    <h1>Your Next Adventure<br>Starts Here!</h1>
-    <p>Discover exciting attractions and book your tickets easily with JomTicket. Now with 150+ places!</p>
-    <a href="#attractions" class="main-btn">Explore Attractions</a>
-    <button onclick="showProfile()" style="margin-left:10px;background:#ffb347;color:#333">My Profile</button>
-    <button onclick="showPayments()" style="margin-left:10px;background:white;color:#ef6548">Payments / Refunds</button>
-  </div>
+<section id="page-home" class="page active">
+<div class="hero"><div class="hero-content"><span class="tag">DISCOVER MALAYSIA 🇲🇾</span><h1>Your Next Adventure<br>Starts Here!</h1><p>Discover exciting attractions and book your tickets easily with JomTicket.<br>Now with 150+ places!</p><button class="main-btn" onclick="showPage('attractions')">Explore Attractions →</button></div></div>
+<div class="section"><h2>Popular Right Now 🔥</h2><p class="subtitle">Top picks for you.</p><div id="popularList" class="cards"><p>Loading...</p></div></div>
 </section>
-
-<section class="section" id="attractions">
-  <h2>Explore Attractions</h2>
-  <p class="subtitle">Find your favourite destinations in Malaysia.</p>
-  <div class="filters">
-    <input id="search" placeholder="Search attractions..." oninput="renderAttractions()">
-    <select id="stateFilter" onchange="renderAttractions()">
-      <option value="">All States</option>
-      <option>Johor</option>
-      <option>Kedah</option>
-      <option>Kelantan</option>
-      <option>Melaka</option>
-      <option>Negeri Sembilan</option>
-      <option>Pahang</option>
-      <option>Perak</option>
-      <option>Perlis</option>
-      <option>Penang</option>
-      <option>Sabah</option>
-      <option>Sarawak</option>
-      <option>Selangor</option>
-      <option>Terengganu</option>
-      <option>Kuala Lumpur</option>
-      <option>Putrajaya</option>
-      <option>Labuan</option>
-    </select>
-    <select id="categoryFilter" onchange="renderAttractions()">
-      <option value="">All Categories</option>
-      <option>Theme Park</option>
-      <option>Zoo</option>
-      <option>Aquarium</option>
-      <option>Nature</option>
-      <option>Adventure</option>
-    </select>
-  </div>
-  <div id="attractionList" class="cards"><p>Loading attractions...</p></div>
-</section>
-
-<section class="section bookings" id="mybookings">
-  <h2>My Bookings 📋</h2>
-  <p class="subtitle">View your ticket reservation history. Cancel ticket & check refund here.</p>
-  <div id="bookingList"><p>Please login to view your bookings.</p></div>
-</section>
-
-<footer>
-  <h2>🎟️ JomTicket</h2>
-  <p>Discover. Book. Explore Malaysia.</p>
-  <p>© 2026 JomTicket. All rights reserved.</p>
-</footer>
-
-<!-- LOGIN / REGISTER -->
-<div id="authModal" class="modal">
-  <div class="modal-content">
-    <button class="close" onclick="closeModal('authModal')">×</button>
-    <h2 id="authTitle">Login</h2>
-    <input id="email" type="email" placeholder="Email address">
-    <input id="password" type="password" placeholder="Password">
-    <button class="main-btn full" onclick="authenticate()">Login</button>
-    <p id="authMessage"></p>
-    <p class="switch" onclick="toggleAuth()">Don't have an account? Register</p>
-  </div>
-</div>
-
-<!-- BOOKING + PAYMENT -->
-<div id="bookingModal" class="modal">
-  <div class="modal-content">
-    <button class="close" onclick="closeModal('bookingModal')">×</button>
-    <h2>Book Your Ticket 🎟️</h2>
-    <h3 id="selectedName"></h3>
-    <p id="selectedPrice"></p>
-    <p id="selectedLocation" style="color:#777;font-size:14px"></p>
-    <label>Visit Date</label>
-    <input id="visitDate" type="date">
-    <label>Number of Tickets</label>
-    <input id="quantity" type="number" min="1" max="20" value="1">
-    <label>Payment Method (Simulasi)</label>
-    <select id="payMethod">
-      <option value="Card">Card</option>
-      <option value="FPX">FPX Online Banking</option>
-      <option value="E-Wallet">E-Wallet</option>
-    </select>
-    <p id="payTotal" style="font-weight:bold"></p>
-    <button class="main-btn full" onclick="confirmBooking()">Pay & Confirm Booking</button>
-    <p id="bookingMessage"></p>
-  </div>
-</div>
-
-<!-- PROFILE / PAYMENTS -->
-<div id="profileModal" class="modal">
-  <div class="modal-content">
-    <button class="close" onclick="closeModal('profileModal')">×</button>
-    <div id="profileContent"></div>
-  </div>
-</div>
-
+<section id="page-attractions" class="page"><div class="section"><h2>Explore Attractions</h2><p class="subtitle">Find your favourite destinations in Malaysia.</p>
+<div class="filters"><input id="search" placeholder="🔍 Search attractions..." oninput="renderAttractions()"><select id="stateFilter" onchange="renderAttractions()"><option value="">All States</option><option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option><option>Negeri Sembilan</option><option>Pahang</option><option>Perak</option><option>Perlis</option><option>Penang</option><option>Sabah</option><option>Sarawak</option><option>Selangor</option><option>Terengganu</option><option>Kuala Lumpur</option><option>Putrajaya</option><option>Labuan</option></select><select id="categoryFilter" onchange="renderAttractions()"><option value="">All Categories</option><option>Theme Park</option><option>Zoo</option><option>Aquarium</option><option>Nature</option><option>Adventure</option></select></div>
+<div id="attractionList" class="cards"><p>Loading attractions...</p></div></div></section>
+<section id="page-bookings" class="page"><div class="section"><h2>My Bookings 📋</h2><p class="subtitle">View history, cancel ticket & check refund here.</p><div id="bookingList"><p>Please login.</p></div></div></section>
+<section id="page-payments" class="page"><div class="section"><h2>Payments & Refunds 💳</h2><p class="subtitle">All your payments and refunds in one place.</p><div id="paymentList"><p>Please login.</p></div></div></section>
+<section id="page-admin" class="page"><div class="section"><h2>Admin Dashboard 👑</h2><p class="subtitle">Manage all attractions, bookings, vouchers & users.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-bottom:20px">
+<div class="profile-card" style="text-align:center"><h3 id="adminTotalPlaces">-</h3><p>Total Places</p></div>
+<div class="profile-card" style="text-align:center"><h3 id="adminTotalBookings">-</h3><p>Total Bookings</p></div>
+<div class="profile-card" style="text-align:center"><h3 id="adminTotalRevenue">-</h3><p>Total Revenue</p></div>
+<div class="profile-card" style="text-align:center"><h3 id="adminTotalUsers">-</h3><p>Total Users</p></div></div>
+<div class="profile-card"><h3>➕ Add New Attraction</h3><input id="admName" placeholder="Name"><input id="admCategory" placeholder="Category"><input id="admState" placeholder="State"><input id="admLocation" placeholder="Location"><input id="admAddress" placeholder="Address"><input id="admPrice" type="number" placeholder="Price RM"><input id="admImage" placeholder="Image URL"><input id="admDesc" placeholder="Description"><button class="main-btn full" onclick="adminAddAttraction()">Add Attraction</button></div>
+<div class="profile-card"><h3>🎟️ Vouchers</h3><div style="display:flex;gap:8px"><input id="newVoucherCode" placeholder="Kod - Cth: RAYA30"><input id="newVoucherPercent" type="number" placeholder="Percent"><button onclick="adminAddVoucher()">Add Voucher</button></div><div id="voucherList"></div></div>
+<h3 style="margin-top:20px">All Attractions - Boleh Delete</h3><div id="adminAttractionList"></div><h3 style="margin-top:20px">All Bookings</h3><div id="adminBookingList"></div></div></section>
+<section id="page-company" class="page"><div class="section"><h2>Company Dashboard 🏢</h2><p class="subtitle" id="companySubtitle">Manage your attractions & bookings.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-bottom:20px">
+<div class="profile-card" style="text-align:center"><h3 id="compTotalPlaces">-</h3><p>My Places</p></div>
+<div class="profile-card" style="text-align:center"><h3 id="compTotalBookings">-</h3><p>My Bookings</p></div>
+<div class="profile-card" style="text-align:center"><h3 id="compTotalRevenue">-</h3><p>My Revenue</p></div></div>
+<div class="profile-card"><h3>➕ Add My Attraction</h3><input id="compName" placeholder="Name"><input id="compCategory" placeholder="Category"><input id="compState" placeholder="State"><input id="compLocation" placeholder="Location"><input id="compPrice" type="number" placeholder="Price RM"><input id="compImage" placeholder="Image URL"><input id="compDesc" placeholder="Description"><button class="main-btn full" onclick="companyAddAttraction()">Add My Attraction</button></div>
+<h3 style="margin-top:20px">My Attractions</h3><div id="companyAttractionList"></div><h3 style="margin-top:20px">Bookings For My Places</h3><div id="companyBookingList"></div></div></section>
+<section id="page-profile" class="page"><div class="section"><h2>My Profile 👤</h2><div id="profilePage"></div></div></section>
+<footer><h2>🎟️ JomTicket</h2><p>Discover. Book. Explore Malaysia.</p><p>© 2026 JomTicket</p></footer>
+<div id="authModal" class="modal"><div class="modal-content"><button class="close" onclick="closeModal('authModal')">×</button><h2 id="authTitle">Login</h2><input id="email" type="email" placeholder="Email address"><input id="password" type="password" placeholder="Password"><button class="main-btn full" onclick="authenticate()">Login</button><p id="authMessage"></p><p class="switch" onclick="toggleAuth()">Don't have an account? Register</p></div></div>
+<div id="bookingModal" class="modal"><div class="modal-content"><button class="close" onclick="closeModal('bookingModal')">×</button><h2>Book Your Ticket 🎟️</h2><h3 id="selectedName"></h3><p id="selectedPrice"></p><p id="selectedLocation" style="color:#777;font-size:14px"></p>
+<label>Visit Date</label><input id="visitDate" type="date"><label>Number of Tickets</label><input id="quantity" type="number" min="1" max="20" value="1"><label>Payment Method (Simulasi)</label><select id="payMethod"><option value="Card">Card</option><option value="FPX">FPX Online Banking</option><option value="E-Wallet">E-Wallet</option></select>
+<div style="background:#fdf4ff;border:2px dashed #e9d5ff;border-radius:14px;padding:14px;margin-top:12px"><label style="margin:0">🎟️ Voucher Code</label><div style="display:flex;gap:8px"><input id="voucherCode" placeholder="Cth: JOM10" style="margin:8px 0"><button type="button" onclick="applyVoucher()" style="height:46px;margin-top:8px;white-space:nowrap">Apply</button></div><p id="voucherMsg" style="font-size:13px;color:#7c3aed;font-weight:700"></p><p style="font-size:12px;color:#888">Try: JOM10 (10%) | JOM20 (20%) | STUDENT15 (15%)</p><hr style="border:1px dashed #e9d5ff;margin:10px 0"><p id="priceSubtotal" style="font-size:14px"></p><p id="priceDiscount" style="font-size:14px;color:#16a34a"></p><p id="priceService" style="font-size:14px"></p><p id="payTotal" style="font-weight:900;font-size:18px;color:#ec4899"></p></div>
+<button class="main-btn full" onclick="confirmBooking()">Pay & Confirm Booking</button><p id="bookingMessage"></p></div></div>
 <script src="app.js"></script>
-</body>
-</html>
+</body></html>
